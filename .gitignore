@@ -9,7 +9,6 @@ mobile/build/
 mobile/.flutter-plugins
 mobile/.flutter-plugins-dependencies
 mobile/.packages
-mobile/pubspec.lock
 mobile/android/local.properties
 mobile/android/app/google-services.json
 

@@ -1,0 +1,58 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/auth/domain/entities/auth_user.dart';
+import '../features/auth/presentation/providers/auth_providers.dart';
+import '../features/auth/presentation/screens/login_screen.dart';
+import '../features/auth/presentation/screens/register_screen.dart';
+import '../features/auth/presentation/screens/splash_screen.dart';
+import '../features/caregiver/presentation/screens/caregiver_home_screen.dart';
+import '../features/patient/presentation/screens/patient_home_screen.dart';
+
+class Routes {
+  Routes._();
+
+  static const splash = '/splash';
+  static const login = '/login';
+  static const register = '/register';
+  static const caregiverHome = '/caregiver';
+  static const patientHome = '/patient';
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // Re-run the redirect whenever the logged-in user changes.
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authControllerProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  final router = GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final auth = ref.read(authControllerProvider);
+      final location = state.matchedLocation;
+
+      if (auth.isLoading) return Routes.splash;
+
+      final user = auth.value;
+      const publicRoutes = {Routes.login, Routes.register};
+
+      if (user == null) {
+        return publicRoutes.contains(location) ? null : Routes.login;
+      }
+      final home = user.role == UserRole.patient ? Routes.patientHome : Routes.caregiverHome;
+      // A logged-in user may only be on the home screen of their own role.
+      return location == home ? null : home;
+    },
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.register, builder: (_, _) => const RegisterScreen()),
+      GoRoute(path: Routes.caregiverHome, builder: (_, _) => const CaregiverHomeScreen()),
+      GoRoute(path: Routes.patientHome, builder: (_, _) => const PatientHomeScreen()),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

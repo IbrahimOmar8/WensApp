@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "appTitle": "Wens",
+  "login": "Log in",
+  "register": "Create account",
+  "logout": "Log out",
+  "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
+  "phoneOptional": "Phone (optional)",
+  "noAccount": "I do not have an account",
+  "haveAccount": "I already have an account",
+  "caregiverRegisterTitle": "Create a caregiver account",
+  "errorRequired": "This field is required",
+  "errorEmailInvalid": "Enter a valid email address",
+  "errorPasswordShort": "Use at least 8 characters",
+  "errorNetwork": "Cannot reach the server. Check your internet connection.",
+  "errorWrongCredentials": "Wrong email or password",
+  "errorForbidden": "You do not have access to this patient",
+  "errorValidation": "Please check the data you entered",
+  "errorEmailTaken": "This email is already registered",
+  "errorServer": "Something went wrong on the server. Try again later.",
+  "welcomeUser": "Hello, {name}",
+  "@welcomeUser": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "patientHomeTitle": "My medicines",
+  "patientHomeEmpty": "Your reminders will appear here.",
+  "caregiverHomeTitle": "Care dashboard",
+  "caregiverHomeEmpty": "Add your patient to start."
+}

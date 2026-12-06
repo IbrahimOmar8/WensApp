@@ -1,36 +1,34 @@
-# Wens mobile app (Flutter)
+# Wens - Mobile (Flutter)
 
-The Android app is not generated yet. Create it once, from this folder, on a machine with Flutter installed:
+Android app for caregivers and Alzheimer's patients. See [ARCHITECTURE.md](ARCHITECTURE.md) for structure and conventions.
 
-```bash
-cd mobile
-flutter create --org com.wens --project-name wens_mobile --platforms android .
+## Requirements
+
+- Flutter 3.50 or newer (Dart 3.14)
+- Android SDK / emulator
+
+## Run
+
+```
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8080
 ```
 
-## Planned structure
+`10.0.2.2` is the host machine as seen from the Android emulator.
+
+## Checks
 
 ```
-lib/
-  core/          API client, JWT storage, theme, localization
-  features/
-    auth/        register, login, link device with code
-    patient/     patient home, today list, reminder screen, SOS
-    caregiver/   dashboard, medicines, appointments, map, alerts, report
-  main.dart
+flutter analyze
+flutter test
 ```
 
-## Main packages
+If you edit the `.arb` files, regenerate localizations with `flutter gen-l10n`.
 
-| Purpose | Package |
-|---|---|
-| HTTP | `dio` |
-| State | `flutter_riverpod` |
-| Local notifications | `flutter_local_notifications` |
-| Push | `firebase_messaging` |
-| Location | `geolocator` |
-| Map | `google_maps_flutter` |
-| Secure storage | `flutter_secure_storage` |
+## Auth API contract
 
-## First task (Sprint 1, week 5)
+- `POST /api/auth/login` with `{ "email", "password" }`
+- `POST /api/auth/register` with `{ "fullName", "email", "password", "phone", "role" }`
+- Both return `{ "token", "user": { "id", "fullName", "email", "role" } }`, where `role` is `CAREGIVER` or `PATIENT`.
 
-Before building screens, check on a real phone that a local notification fires at an exact time while the app is closed (exact alarm permission and battery optimization on Android). Everything in the reminder flow depends on it.
+The backend implements these endpoints in Sprint 1.
