@@ -20,3 +20,5 @@ wens:
   jwt:
     secret: ${JWT_SECRET:change-me-in-local-env-only-change-me-in-local-env}
     expiration-minutes: 120
+  # Time zone used to place doses on the clock of the patient.
+  timezone: ${WENS_TIMEZONE:Africa/Cairo}
