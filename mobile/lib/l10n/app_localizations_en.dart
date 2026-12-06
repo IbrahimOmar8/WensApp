@@ -212,4 +212,67 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorAlreadyLinked =>
       'This account is already linked to a patient';
+
+  @override
+  String get medicines => 'Medicines';
+
+  @override
+  String get addMedicine => 'Add medicine';
+
+  @override
+  String get editMedicine => 'Edit medicine';
+
+  @override
+  String get medicineName => 'Medicine name';
+
+  @override
+  String get dosage => 'Dose (for example 5 mg)';
+
+  @override
+  String get instructionsOptional => 'Instructions (optional)';
+
+  @override
+  String get addTime => 'Add time';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get selectedDays => 'Selected days';
+
+  @override
+  String get timeRequired => 'Add at least one time';
+
+  @override
+  String get noMedicinesYet => 'No medicines yet. Tap Add medicine to start.';
+
+  @override
+  String get deleteMedicineHint =>
+      'Coming doses are removed. Past doses stay in the history.';
+
+  @override
+  String get todayTitle => 'Today';
+
+  @override
+  String get noDosesToday => 'No medicines today.';
+
+  @override
+  String get nextDose => 'Next';
+
+  @override
+  String get doseStatusPending => 'Waiting';
+
+  @override
+  String get doseStatusTaken => 'Taken';
+
+  @override
+  String get doseStatusSkipped => 'Skipped';
+
+  @override
+  String get doseStatusMissed => 'Missed';
+
+  @override
+  String deleteMedicineQuestion(String name) {
+    return 'Delete $name?';
+  }
 }

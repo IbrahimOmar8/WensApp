@@ -72,5 +72,32 @@
   "linkButton": "Link",
   "errorBadCode": "The code is wrong or has expired",
   "errorCodeFormat": "Enter the 6 digits",
-  "errorAlreadyLinked": "This account is already linked to a patient"
+  "errorAlreadyLinked": "This account is already linked to a patient",
+  "medicines": "Medicines",
+  "addMedicine": "Add medicine",
+  "editMedicine": "Edit medicine",
+  "medicineName": "Medicine name",
+  "dosage": "Dose (for example 5 mg)",
+  "instructionsOptional": "Instructions (optional)",
+  "addTime": "Add time",
+  "everyDay": "Every day",
+  "selectedDays": "Selected days",
+  "timeRequired": "Add at least one time",
+  "noMedicinesYet": "No medicines yet. Tap Add medicine to start.",
+  "deleteMedicineHint": "Coming doses are removed. Past doses stay in the history.",
+  "todayTitle": "Today",
+  "noDosesToday": "No medicines today.",
+  "nextDose": "Next",
+  "doseStatusPending": "Waiting",
+  "doseStatusTaken": "Taken",
+  "doseStatusSkipped": "Skipped",
+  "doseStatusMissed": "Missed",
+  "deleteMedicineQuestion": "Delete {name}?",
+  "@deleteMedicineQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

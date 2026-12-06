@@ -7,6 +7,9 @@ import 'package:wens_mobile/features/auth/presentation/providers/auth_providers.
 import 'package:wens_mobile/features/patients/domain/entities/patient.dart';
 import 'package:wens_mobile/features/patients/presentation/providers/patients_providers.dart';
 
+import 'package:wens_mobile/features/medications/presentation/providers/medications_providers.dart';
+
+import '../../support/fake_medications.dart';
 import '../../support/fake_patients.dart';
 import '../../support/fakes.dart';
 
@@ -16,6 +19,7 @@ Future<FakeAuthRepository> _pumpApp(WidgetTester tester, {FakeAuthRepository? re
     ProviderScope(
       overrides: [
         authRepositoryProvider.overrideWithValue(fake),
+        medicationsRepositoryProvider.overrideWithValue(FakeMedicationsRepository()),
         patientsRepositoryProvider.overrideWithValue(
           FakePatientsRepository(myLinked: const Patient(id: 1, fullName: 'Hassan Ali', linked: true)),
         ),

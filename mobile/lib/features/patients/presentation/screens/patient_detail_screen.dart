@@ -1,8 +1,10 @@
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../app/router.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/failure_l10n.dart';
@@ -37,6 +39,15 @@ class PatientDetailScreen extends ConsumerWidget {
           padding: const EdgeInsets.all(16),
           children: [
             _InviteCodeCard(patientId: patientId),
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.medication),
+                title: Text(l10n.medicines),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.go('${Routes.caregiverHome}/patients/$patientId/medications'),
+              ),
+            ),
             const SizedBox(height: 16),
             _ProfileForm(profile: p),
             const SizedBox(height: 16),

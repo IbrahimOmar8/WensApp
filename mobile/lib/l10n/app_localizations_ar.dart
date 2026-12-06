@@ -210,4 +210,67 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorAlreadyLinked => 'هذا الحساب مرتبط بمريض بالفعل';
+
+  @override
+  String get medicines => 'الأدوية';
+
+  @override
+  String get addMedicine => 'إضافة دواء';
+
+  @override
+  String get editMedicine => 'تعديل الدواء';
+
+  @override
+  String get medicineName => 'اسم الدواء';
+
+  @override
+  String get dosage => 'الجرعة (مثل 5 ملجم)';
+
+  @override
+  String get instructionsOptional => 'تعليمات (اختياري)';
+
+  @override
+  String get addTime => 'إضافة موعد';
+
+  @override
+  String get everyDay => 'كل يوم';
+
+  @override
+  String get selectedDays => 'أيام محددة';
+
+  @override
+  String get timeRequired => 'أضف موعدًا واحدًا على الأقل';
+
+  @override
+  String get noMedicinesYet => 'لا توجد أدوية بعد. اضغط إضافة دواء للبدء.';
+
+  @override
+  String get deleteMedicineHint =>
+      'ستُحذف الجرعات القادمة وتبقى الجرعات السابقة في السجل.';
+
+  @override
+  String get todayTitle => 'اليوم';
+
+  @override
+  String get noDosesToday => 'لا أدوية اليوم.';
+
+  @override
+  String get nextDose => 'التالية';
+
+  @override
+  String get doseStatusPending => 'في الانتظار';
+
+  @override
+  String get doseStatusTaken => 'تم أخذها';
+
+  @override
+  String get doseStatusSkipped => 'تم تخطيها';
+
+  @override
+  String get doseStatusMissed => 'فائتة';
+
+  @override
+  String deleteMedicineQuestion(String name) {
+    return 'حذف $name؟';
+  }
 }

@@ -6,6 +6,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/failure_l10n.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../patients/presentation/providers/patients_providers.dart';
+import '../../../medications/presentation/widgets/today_dose_list.dart';
 import '../widgets/link_device_view.dart';
 
 /// Home of the patient device. It uses the patient theme: larger text and buttons.
@@ -53,9 +54,8 @@ class PatientHomeScreen extends ConsumerWidget {
               data: (patient) => patient == null
                   ? const LinkDeviceView()
                   : Padding(
-                      padding: const EdgeInsets.all(24),
+                      padding: const EdgeInsets.all(16),
                       child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
@@ -63,8 +63,10 @@ class PatientHomeScreen extends ConsumerWidget {
                             textAlign: TextAlign.center,
                             style: textTheme.headlineMedium,
                           ),
-                          const SizedBox(height: 16),
-                          Text(l10n.patientHomeEmpty, textAlign: TextAlign.center, style: textTheme.titleLarge),
+                          const SizedBox(height: 8),
+                          Text(l10n.todayTitle, textAlign: TextAlign.center, style: textTheme.titleLarge),
+                          const SizedBox(height: 8),
+                          Expanded(child: TodayDoseList(patientId: patient.id)),
                         ],
                       ),
                     ),

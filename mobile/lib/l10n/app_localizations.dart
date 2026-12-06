@@ -490,6 +490,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This account is already linked to a patient'**
   String get errorAlreadyLinked;
+
+  /// No description provided for @medicines.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicines'**
+  String get medicines;
+
+  /// No description provided for @addMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add medicine'**
+  String get addMedicine;
+
+  /// No description provided for @editMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit medicine'**
+  String get editMedicine;
+
+  /// No description provided for @medicineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine name'**
+  String get medicineName;
+
+  /// No description provided for @dosage.
+  ///
+  /// In en, this message translates to:
+  /// **'Dose (for example 5 mg)'**
+  String get dosage;
+
+  /// No description provided for @instructionsOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Instructions (optional)'**
+  String get instructionsOptional;
+
+  /// No description provided for @addTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add time'**
+  String get addTime;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @selectedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected days'**
+  String get selectedDays;
+
+  /// No description provided for @timeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one time'**
+  String get timeRequired;
+
+  /// No description provided for @noMedicinesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines yet. Tap Add medicine to start.'**
+  String get noMedicinesYet;
+
+  /// No description provided for @deleteMedicineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming doses are removed. Past doses stay in the history.'**
+  String get deleteMedicineHint;
+
+  /// No description provided for @todayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get todayTitle;
+
+  /// No description provided for @noDosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No medicines today.'**
+  String get noDosesToday;
+
+  /// No description provided for @nextDose.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextDose;
+
+  /// No description provided for @doseStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get doseStatusPending;
+
+  /// No description provided for @doseStatusTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken'**
+  String get doseStatusTaken;
+
+  /// No description provided for @doseStatusSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get doseStatusSkipped;
+
+  /// No description provided for @doseStatusMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get doseStatusMissed;
+
+  /// No description provided for @deleteMedicineQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String deleteMedicineQuestion(String name);
 }
 
 class _AppLocalizationsDelegate

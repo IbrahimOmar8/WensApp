@@ -6,15 +6,19 @@ import 'package:wens_mobile/features/auth/presentation/providers/auth_providers.
 import 'package:wens_mobile/features/patients/domain/entities/patient.dart';
 import 'package:wens_mobile/features/patients/presentation/providers/patients_providers.dart';
 
+import 'package:wens_mobile/features/medications/presentation/providers/medications_providers.dart';
+
+import '../../support/fake_medications.dart';
 import '../../support/fake_patients.dart';
 import '../../support/fakes.dart';
 
-Future<void> _pump(WidgetTester tester, {required FakeAuthRepository auth, required FakePatientsRepository patients}) async {
+Future<void> _pump(WidgetTester tester, {required FakeAuthRepository auth, required FakePatientsRepository patients, FakeMedicationsRepository? meds}) async {
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
         authRepositoryProvider.overrideWithValue(auth),
         patientsRepositoryProvider.overrideWithValue(patients),
+        medicationsRepositoryProvider.overrideWithValue(meds ?? FakeMedicationsRepository()),
       ],
       child: const WensApp(),
     ),

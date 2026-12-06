@@ -8,6 +8,7 @@ import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/register_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/caregiver/presentation/screens/caregiver_home_screen.dart';
+import '../features/medications/presentation/screens/medications_screen.dart';
 import '../features/patient/presentation/screens/patient_home_screen.dart';
 import '../features/patients/presentation/screens/patient_detail_screen.dart';
 
@@ -59,6 +60,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'patients/:id',
             builder: (_, state) => PatientDetailScreen(patientId: int.parse(state.pathParameters['id']!)),
+            routes: [
+              GoRoute(
+                path: 'medications',
+                builder: (_, state) => MedicationsScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
+            ],
           ),
         ],
       ),
