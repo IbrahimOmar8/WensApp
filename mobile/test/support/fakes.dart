@@ -27,12 +27,13 @@ class FakeAuthRepository implements AuthRepository {
   }
 
   @override
-  Future<Result<AuthUser>> registerCaregiver({
+  Future<Result<AuthUser>> register({
     required String fullName,
     required String email,
     required String password,
     String? phone,
-  }) async => const Ok(caregiverUser);
+    required UserRole role,
+  }) async => Ok(role == UserRole.patient ? patientUser : caregiverUser);
 
   @override
   Future<void> logout() async => savedUser = null;

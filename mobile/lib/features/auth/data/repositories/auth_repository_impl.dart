@@ -33,11 +33,12 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Result<AuthUser>> registerCaregiver({
+  Future<Result<AuthUser>> register({
     required String fullName,
     required String email,
     required String password,
     String? phone,
+    required UserRole role,
   }) {
     return _authenticate(
       () => remote.register(
@@ -45,7 +46,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         password: password,
         phone: phone,
-        role: 'CAREGIVER',
+        role: role == UserRole.patient ? 'PATIENT' : 'CAREGIVER',
       ),
     );
   }

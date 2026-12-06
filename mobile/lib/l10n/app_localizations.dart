@@ -244,6 +244,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your patient to start.'**
   String get caregiverHomeEmpty;
+
+  /// No description provided for @patientRegisterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a patient account'**
+  String get patientRegisterTitle;
+
+  /// No description provided for @imAPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a patient'**
+  String get imAPatient;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This already exists or a limit was reached'**
+  String get errorConflict;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @addPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Add patient'**
+  String get addPatient;
+
+  /// No description provided for @patientName.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient name'**
+  String get patientName;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get copy;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @deviceLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Device linked'**
+  String get deviceLinked;
+
+  /// No description provided for @deviceNotLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Device not linked'**
+  String get deviceNotLinked;
+
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get inviteCodeTitle;
+
+  /// No description provided for @generateCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate code'**
+  String get generateCode;
+
+  /// No description provided for @generateNewCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate a new code'**
+  String get generateNewCode;
+
+  /// No description provided for @inviteCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for 24 hours. It works once.'**
+  String get inviteCodeHint;
+
+  /// No description provided for @medicalProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Medical profile'**
+  String get medicalProfile;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @bloodType.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood type'**
+  String get bloodType;
+
+  /// No description provided for @diagnosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnosis'**
+  String get diagnosis;
+
+  /// No description provided for @allergies.
+  ///
+  /// In en, this message translates to:
+  /// **'Allergies'**
+  String get allergies;
+
+  /// No description provided for @doctorName.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor name'**
+  String get doctorName;
+
+  /// No description provided for @doctorPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor phone'**
+  String get doctorPhone;
+
+  /// No description provided for @notes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notes;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @emergencyContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency contacts'**
+  String get emergencyContacts;
+
+  /// No description provided for @addContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contact'**
+  String get addContact;
+
+  /// No description provided for @contactName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get contactName;
+
+  /// No description provided for @contactPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get contactPhone;
+
+  /// No description provided for @relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship (optional)'**
+  String get relationship;
+
+  /// No description provided for @contactsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add up to 5 contacts.'**
+  String get contactsLimit;
+
+  /// No description provided for @linkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Link this device'**
+  String get linkTitle;
+
+  /// No description provided for @linkInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your caregiver for the 6-digit code and enter it here.'**
+  String get linkInstructions;
+
+  /// No description provided for @codeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation code'**
+  String get codeLabel;
+
+  /// No description provided for @linkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get linkButton;
+
+  /// No description provided for @errorBadCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired'**
+  String get errorBadCode;
+
+  /// No description provided for @errorCodeFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6 digits'**
+  String get errorCodeFormat;
+
+  /// No description provided for @errorAlreadyLinked.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is already linked to a patient'**
+  String get errorAlreadyLinked;
 }
 
 class _AppLocalizationsDelegate

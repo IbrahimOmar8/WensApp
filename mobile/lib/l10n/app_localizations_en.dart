@@ -87,4 +87,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caregiverHomeEmpty => 'Add your patient to start.';
+
+  @override
+  String get patientRegisterTitle => 'Create a patient account';
+
+  @override
+  String get imAPatient => 'I am a patient';
+
+  @override
+  String get errorConflict => 'This already exists or a limit was reached';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get addPatient => 'Add patient';
+
+  @override
+  String get patientName => 'Patient name';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get deviceLinked => 'Device linked';
+
+  @override
+  String get deviceNotLinked => 'Device not linked';
+
+  @override
+  String get inviteCodeTitle => 'Invitation code';
+
+  @override
+  String get generateCode => 'Generate code';
+
+  @override
+  String get generateNewCode => 'Generate a new code';
+
+  @override
+  String get inviteCodeHint => 'Valid for 24 hours. It works once.';
+
+  @override
+  String get medicalProfile => 'Medical profile';
+
+  @override
+  String get dateOfBirth => 'Date of birth';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get bloodType => 'Blood type';
+
+  @override
+  String get diagnosis => 'Diagnosis';
+
+  @override
+  String get allergies => 'Allergies';
+
+  @override
+  String get doctorName => 'Doctor name';
+
+  @override
+  String get doctorPhone => 'Doctor phone';
+
+  @override
+  String get notes => 'Notes';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get emergencyContacts => 'Emergency contacts';
+
+  @override
+  String get addContact => 'Add contact';
+
+  @override
+  String get contactName => 'Name';
+
+  @override
+  String get contactPhone => 'Phone';
+
+  @override
+  String get relationship => 'Relationship (optional)';
+
+  @override
+  String get contactsLimit => 'You can add up to 5 contacts.';
+
+  @override
+  String get linkTitle => 'Link this device';
+
+  @override
+  String get linkInstructions =>
+      'Ask your caregiver for the 6-digit code and enter it here.';
+
+  @override
+  String get codeLabel => 'Invitation code';
+
+  @override
+  String get linkButton => 'Link';
+
+  @override
+  String get errorBadCode => 'The code is wrong or has expired';
+
+  @override
+  String get errorCodeFormat => 'Enter the 6 digits';
+
+  @override
+  String get errorAlreadyLinked =>
+      'This account is already linked to a patient';
 }

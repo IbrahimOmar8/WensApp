@@ -3,16 +3,20 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../app/router.dart';
+import '../../../../core/error/failure.dart';
+import '../../domain/entities/auth_user.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/failure_l10n.dart';
 import '../../../../shared/validators/validators.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../providers/auth_providers.dart';
 
-/// Registration is for caregivers only. A patient does not create an account:
-/// the patient device is linked with an invitation code (FR-03, FR-04).
+/// Registration for a caregiver or for a patient device (FR-01).
+/// A patient account is linked to the profile later with an invitation code (FR-04).
 class RegisterScreen extends ConsumerStatefulWidget {
-  const RegisterScreen({super.key});
+  const RegisterScreen({super.key, this.role = UserRole.caregiver});
+
+  final UserRole role;
 
   @override
   ConsumerState<RegisterScreen> createState() => _RegisterScreenState();
@@ -40,17 +44,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _loading = true);
-    final result = await ref.read(authControllerProvider.notifier).registerCaregiver(
+    final result = await ref.read(authControllerProvider.notifier).register(
           fullName: _name.text.trim(),
           email: _email.text.trim(),
           password: _password.text,
           phone: _phone.text.trim(),
+          role: widget.role,
         );
     if (!mounted) return;
     setState(() => _loading = false);
     result.when(
       ok: (_) {},
-      err: (failure) => messenger.showSnackBar(SnackBar(content: Text(failure.message(l10n)))),
+      err: (failure) => messenger.showSnackBar(
+        SnackBar(content: Text(failure is ConflictFailure ? l10n.errorEmailTaken : failure.message(l10n))),
+      ),
     );
   }
 
@@ -58,7 +65,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.caregiverRegisterTitle)),
+      appBar: AppBar(title: Text(widget.role == UserRole.patient ? l10n.patientRegisterTitle : l10n.caregiverRegisterTitle)),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(

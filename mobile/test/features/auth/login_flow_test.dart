@@ -4,13 +4,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:wens_mobile/app/app.dart';
 import 'package:wens_mobile/features/auth/presentation/providers/auth_providers.dart';
 
+import 'package:wens_mobile/features/patients/domain/entities/patient.dart';
+import 'package:wens_mobile/features/patients/presentation/providers/patients_providers.dart';
+
+import '../../support/fake_patients.dart';
 import '../../support/fakes.dart';
 
 Future<FakeAuthRepository> _pumpApp(WidgetTester tester, {FakeAuthRepository? repo}) async {
   final fake = repo ?? FakeAuthRepository();
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [authRepositoryProvider.overrideWithValue(fake)],
+      overrides: [
+        authRepositoryProvider.overrideWithValue(fake),
+        patientsRepositoryProvider.overrideWithValue(
+          FakePatientsRepository(myLinked: const Patient(id: 1, fullName: 'Hassan Ali', linked: true)),
+        ),
+      ],
       child: const WensApp(),
     ),
   );

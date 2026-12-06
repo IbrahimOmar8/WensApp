@@ -91,6 +91,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onPressed: _loading ? null : () => context.go(Routes.register),
                       child: Text(l10n.noAccount),
                     ),
+                    TextButton(
+                      onPressed: _loading ? null : () => context.go(Routes.registerPatient),
+                      child: Text(l10n.imAPatient),
+                    ),
                   ],
                 ),
               ),

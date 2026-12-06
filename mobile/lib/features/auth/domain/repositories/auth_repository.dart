@@ -7,12 +7,13 @@ abstract interface class AuthRepository {
 
   Future<Result<AuthUser>> login({required String email, required String password});
 
-  /// Creates a caregiver account and logs it in.
-  Future<Result<AuthUser>> registerCaregiver({
+  /// Creates an account with the given role and logs it in.
+  Future<Result<AuthUser>> register({
     required String fullName,
     required String email,
     required String password,
     String? phone,
+    required UserRole role,
   });
 
   Future<void> logout();

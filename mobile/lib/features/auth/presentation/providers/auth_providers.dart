@@ -40,17 +40,19 @@ class AuthController extends AsyncNotifier<AuthUser?> {
     return result;
   }
 
-  Future<Result<AuthUser>> registerCaregiver({
+  Future<Result<AuthUser>> register({
     required String fullName,
     required String email,
     required String password,
     String? phone,
+    required UserRole role,
   }) async {
-    final result = await ref.read(authRepositoryProvider).registerCaregiver(
+    final result = await ref.read(authRepositoryProvider).register(
           fullName: fullName,
           email: email,
           password: password,
           phone: phone,
+          role: role,
         );
     _applyResult(result);
     return result;

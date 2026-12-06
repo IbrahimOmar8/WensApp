@@ -23,11 +23,54 @@
   "welcomeUser": "Hello, {name}",
   "@welcomeUser": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "patientHomeTitle": "My medicines",
   "patientHomeEmpty": "Your reminders will appear here.",
   "caregiverHomeTitle": "Care dashboard",
-  "caregiverHomeEmpty": "Add your patient to start."
+  "caregiverHomeEmpty": "Add your patient to start.",
+  "patientRegisterTitle": "Create a patient account",
+  "imAPatient": "I am a patient",
+  "errorConflict": "This already exists or a limit was reached",
+  "tryAgain": "Try again",
+  "addPatient": "Add patient",
+  "patientName": "Patient name",
+  "cancel": "Cancel",
+  "add": "Add",
+  "save": "Save",
+  "delete": "Delete",
+  "copy": "Copy",
+  "call": "Call",
+  "deviceLinked": "Device linked",
+  "deviceNotLinked": "Device not linked",
+  "inviteCodeTitle": "Invitation code",
+  "generateCode": "Generate code",
+  "generateNewCode": "Generate a new code",
+  "inviteCodeHint": "Valid for 24 hours. It works once.",
+  "medicalProfile": "Medical profile",
+  "dateOfBirth": "Date of birth",
+  "gender": "Gender",
+  "bloodType": "Blood type",
+  "diagnosis": "Diagnosis",
+  "allergies": "Allergies",
+  "doctorName": "Doctor name",
+  "doctorPhone": "Doctor phone",
+  "notes": "Notes",
+  "profileSaved": "Profile saved",
+  "emergencyContacts": "Emergency contacts",
+  "addContact": "Add contact",
+  "contactName": "Name",
+  "contactPhone": "Phone",
+  "relationship": "Relationship (optional)",
+  "contactsLimit": "You can add up to 5 contacts.",
+  "linkTitle": "Link this device",
+  "linkInstructions": "Ask your caregiver for the 6-digit code and enter it here.",
+  "codeLabel": "Invitation code",
+  "linkButton": "Link",
+  "errorBadCode": "The code is wrong or has expired",
+  "errorCodeFormat": "Enter the 6 digits",
+  "errorAlreadyLinked": "This account is already linked to a patient"
 }

@@ -8,7 +8,7 @@ extension FailureL10n on Failure {
         UnauthorizedFailure() => l10n.errorWrongCredentials,
         ForbiddenFailure() => l10n.errorForbidden,
         ValidationFailure() => l10n.errorValidation,
-        ConflictFailure() => l10n.errorEmailTaken,
+        ConflictFailure() => l10n.errorConflict,
         ServerFailure() => l10n.errorServer,
       };
 }

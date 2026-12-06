@@ -86,4 +86,128 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get caregiverHomeEmpty => 'أضف المريض لتبدأ.';
+
+  @override
+  String get patientRegisterTitle => 'إنشاء حساب مريض';
+
+  @override
+  String get imAPatient => 'أنا مريض';
+
+  @override
+  String get errorConflict => 'هذا موجود بالفعل أو تم الوصول للحد الأقصى';
+
+  @override
+  String get tryAgain => 'حاول مرة أخرى';
+
+  @override
+  String get addPatient => 'إضافة مريض';
+
+  @override
+  String get patientName => 'اسم المريض';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get add => 'إضافة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get copy => 'نسخ';
+
+  @override
+  String get call => 'اتصال';
+
+  @override
+  String get deviceLinked => 'تم ربط الجهاز';
+
+  @override
+  String get deviceNotLinked => 'الجهاز غير مرتبط';
+
+  @override
+  String get inviteCodeTitle => 'رمز الدعوة';
+
+  @override
+  String get generateCode => 'إنشاء رمز';
+
+  @override
+  String get generateNewCode => 'إنشاء رمز جديد';
+
+  @override
+  String get inviteCodeHint => 'صالح لمدة 24 ساعة ويعمل مرة واحدة.';
+
+  @override
+  String get medicalProfile => 'الملف الطبي';
+
+  @override
+  String get dateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get gender => 'النوع';
+
+  @override
+  String get bloodType => 'فصيلة الدم';
+
+  @override
+  String get diagnosis => 'التشخيص';
+
+  @override
+  String get allergies => 'الحساسية';
+
+  @override
+  String get doctorName => 'اسم الطبيب';
+
+  @override
+  String get doctorPhone => 'هاتف الطبيب';
+
+  @override
+  String get notes => 'ملاحظات';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف';
+
+  @override
+  String get emergencyContacts => 'جهات اتصال الطوارئ';
+
+  @override
+  String get addContact => 'إضافة جهة اتصال';
+
+  @override
+  String get contactName => 'الاسم';
+
+  @override
+  String get contactPhone => 'الهاتف';
+
+  @override
+  String get relationship => 'صلة القرابة (اختياري)';
+
+  @override
+  String get contactsLimit => 'يمكنك إضافة 5 جهات اتصال كحد أقصى.';
+
+  @override
+  String get linkTitle => 'ربط هذا الجهاز';
+
+  @override
+  String get linkInstructions =>
+      'اطلب من مقدم الرعاية الرمز المكون من 6 أرقام وأدخله هنا.';
+
+  @override
+  String get codeLabel => 'رمز الدعوة';
+
+  @override
+  String get linkButton => 'ربط';
+
+  @override
+  String get errorBadCode => 'الرمز خاطئ أو منتهي الصلاحية';
+
+  @override
+  String get errorCodeFormat => 'أدخل الأرقام الستة';
+
+  @override
+  String get errorAlreadyLinked => 'هذا الحساب مرتبط بمريض بالفعل';
 }

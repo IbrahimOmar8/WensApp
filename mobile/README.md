@@ -25,10 +25,19 @@ flutter test
 
 If you edit the `.arb` files, regenerate localizations with `flutter gen-l10n`.
 
-## Auth API contract
+## Sprint 1 API (implemented in the backend)
 
-- `POST /api/auth/login` with `{ "email", "password" }`
-- `POST /api/auth/register` with `{ "fullName", "email", "password", "phone", "role" }`
-- Both return `{ "token", "user": { "id", "fullName", "email", "role" } }`, where `role` is `CAREGIVER` or `PATIENT`.
+| Method | Endpoint | Role |
+| --- | --- | --- |
+| POST | `/api/auth/register`, `/api/auth/login` | public |
+| POST / GET | `/api/patients` | caregiver |
+| GET | `/api/me/patient` | patient (404 until the device is linked) |
+| POST | `/api/patients/{id}/invite-code` | caregiver |
+| POST | `/api/link` with `{ "code" }` | patient or caregiver |
+| GET / PUT | `/api/patients/{id}/profile` | linked user / caregiver |
+| GET / POST / DELETE | `/api/patients/{id}/contacts[/{contactId}]` | linked user / caregiver |
 
-The backend implements these endpoints in Sprint 1.
+Auth responses are `{ "token", "user": { "id", "fullName", "email", "role" } }`, where `role` is `CAREGIVER` or `PATIENT`.
+A patient registers a patient account on the device, then links it with the 6-digit code (valid 24 hours, works once).
+A second caregiver can join a patient with a new code through the same `/api/link` call.
+Errors have the form `{ "message" }`; validation errors add `"fields"`.
