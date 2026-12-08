@@ -43,6 +43,15 @@ public class DoseLog {
     public LocalDateTime getScheduledAt() { return scheduledAt; }
     public DoseStatus getStatus() { return status; }
     public void setStatus(DoseStatus status) { this.status = status; }
+
+    /** Final result of the dose, with the user who did it (FR-18). */
+    public void act(DoseStatus result, Long userId, LocalDateTime at) {
+        this.status = result;
+        this.actionBy = userId;
+        this.actionAt = at;
+    }
+
+    public void snooze() { this.snoozeCount++; }
     public LocalDateTime getActionAt() { return actionAt; }
     public int getSnoozeCount() { return snoozeCount; }
 }

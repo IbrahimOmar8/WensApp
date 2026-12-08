@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 
 public interface DoseLogRepository extends JpaRepository<DoseLog, Long> {
 
+    List<DoseLog> findByStatusAndScheduledAtBefore(com.wens.entity.DoseStatus status, LocalDateTime before);
+
     boolean existsByScheduleIdAndScheduledAt(Long scheduleId, LocalDateTime scheduledAt);
 
     @Query("select d from DoseLog d join Schedule s on d.scheduleId = s.id join Medication m on s.medId = m.id "

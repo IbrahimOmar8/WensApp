@@ -28,14 +28,16 @@ public class MedicationService {
     private final DoseLogRepository doses;
     private final AccessService access;
     private final Clock clock;
+    private final DoseGenerator generator;
 
     public MedicationService(MedicationRepository medications, ScheduleRepository schedules, DoseLogRepository doses,
-                             AccessService access, Clock clock) {
+                             AccessService access, Clock clock, DoseGenerator generator) {
         this.medications = medications;
         this.schedules = schedules;
         this.doses = doses;
         this.access = access;
         this.clock = clock;
+        this.generator = generator;
     }
 
     @Transactional(readOnly = true)
@@ -94,7 +96,7 @@ public class MedicationService {
         access.requireLinked(user, patientId);
         LocalDate day = date == null ? LocalDate.now(clock) : date;
         if (!day.isBefore(LocalDate.now(clock))) {
-            generateDoses(patientId, day);
+            generator.ensure(patientId, day);
         }
         List<DoseLog> logs = doses.findForPatient(patientId, day.atStartOfDay(), day.plusDays(1).atStartOfDay());
         Map<Long, Schedule> sched = schedules.findAllById(logs.stream().map(DoseLog::getScheduleId).distinct().toList())
@@ -103,23 +105,8 @@ public class MedicationService {
                 .stream().collect(Collectors.toMap(Medication::getId, Function.identity()));
         return logs.stream().map(d -> {
             Medication m = meds.get(sched.get(d.getScheduleId()).getMedId());
-            return new DoseDto(d.getId(), m.getId(), m.getName(), m.getDosage(), d.getScheduledAt(), d.getStatus(), d.getActionAt());
+            return new DoseDto(d.getId(), m.getId(), m.getName(), m.getDosage(), d.getScheduledAt(), d.getStatus(), d.getActionAt(), d.getSnoozeCount());
         }).toList();
-    }
-
-    private void generateDoses(Long patientId, LocalDate day) {
-        List<Medication> meds = medications.findByPatientIdAndActiveTrueOrderByNameAsc(patientId);
-        if (meds.isEmpty()) {
-            return;
-        }
-        for (List<Schedule> list : activeSchedules(meds).values()) {
-            for (Schedule s : list) {
-                LocalDateTime at = day.atTime(s.getTimeOfDay());
-                if (s.days().contains(day.getDayOfWeek()) && !doses.existsByScheduleIdAndScheduledAt(s.getId(), at)) {
-                    doses.save(new DoseLog(s.getId(), at));
-                }
-            }
-        }
     }
 
     private Schedule newSchedule(Medication m, ScheduleRequest r) {

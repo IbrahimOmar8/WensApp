@@ -30,5 +30,10 @@ public final class MedicationDtos {
                                 List<ScheduleDto> schedules) { }
 
     public record DoseDto(Long id, Long medicationId, String medicationName, String dosage,
-                          LocalDateTime scheduledAt, DoseStatus status, LocalDateTime actionAt) { }
+                          LocalDateTime scheduledAt, DoseStatus status, LocalDateTime actionAt, int snoozeCount) { }
+
+    public enum DoseAction { TAKEN, SKIPPED, SNOOZE }
+
+    /** actionAt is the phone time of an action that was queued offline; the server never accepts a future time. */
+    public record DoseActionRequest(@NotNull DoseAction action, LocalDateTime actionAt) { }
 }
