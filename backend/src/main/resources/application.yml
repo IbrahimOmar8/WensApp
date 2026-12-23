@@ -20,5 +20,8 @@ wens:
   jwt:
     secret: ${JWT_SECRET:change-me-in-local-env-only-change-me-in-local-env}
     expiration-minutes: 120
+  # Origins allowed to call the API from a browser (comma separated).
+  cors:
+    allowed-origins: ${WENS_CORS_ORIGINS:http://localhost:5173}
   # Time zone used to place doses on the clock of the patient.
   timezone: ${WENS_TIMEZONE:Africa/Cairo}

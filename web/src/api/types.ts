@@ -1,0 +1,32 @@
+export type Role = 'CAREGIVER' | 'PATIENT';
+export type DoseStatus = 'PENDING' | 'TAKEN' | 'SKIPPED' | 'MISSED';
+export type Day = 'MONDAY' | 'TUESDAY' | 'WEDNESDAY' | 'THURSDAY' | 'FRIDAY' | 'SATURDAY' | 'SUNDAY';
+
+export interface User { id: number; fullName: string; email: string; role: Role }
+export interface AuthResponse { token: string; user: User }
+export interface RegisterRequest { fullName: string; email: string; password: string; phone?: string; role: Role }
+
+export interface Patient { id: number; fullName: string; linked: boolean }
+export interface InviteCode { code: string; expiresAt: string }
+export interface Profile {
+  id: number; fullName: string; dateOfBirth: string | null; gender: string | null; bloodType: string | null;
+  diagnosis: string | null; allergies: string | null; doctorName: string | null; doctorPhone: string | null; notes: string | null;
+}
+export type ProfileInput = Omit<Profile, 'id'>;
+export interface Contact { id: number; name: string; phone: string; relationship: string | null }
+export type ContactInput = Omit<Contact, 'id'>;
+
+export interface Schedule { id: number; timeOfDay: string; daysOfWeek: Day[] }
+export interface Medication {
+  id: number; name: string; dosage: string; instructions: string | null; photoUrl: string | null; schedules: Schedule[];
+}
+export interface MedicationInput {
+  name: string; dosage: string; instructions?: string; photoUrl?: string;
+  schedules: { timeOfDay: string; daysOfWeek?: Day[] }[];
+}
+export interface Dose {
+  id: number; medicationId: number; medicationName: string; dosage: string;
+  scheduledAt: string; status: DoseStatus; actionAt: string | null;
+}
+
+export interface ApiErrorBody { message?: string; fields?: Record<string, string> }

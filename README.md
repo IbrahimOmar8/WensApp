@@ -10,6 +10,7 @@ Final project, CS599, Cairo University, Faculty of Graduate Studies for Statisti
 |---|---|
 | `backend/` | Spring Boot REST API, MySQL schema (Flyway migrations) |
 | `mobile/` | Flutter Android app (see `mobile/README.md`) |
+| `web/` | React caregiver dashboard (see `web/README.md`) |
 | `Proposal_Wens_Alzheimer_App_2026.*` | Project proposal |
 | `Wens_SRS_CS599.*` | Software Requirements Specification |
 

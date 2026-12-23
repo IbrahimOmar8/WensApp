@@ -1,6 +1,8 @@
 package com.wens;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -34,5 +36,23 @@ class HealthControllerTest {
     void otherEndpointsNeedAuthentication() throws Exception {
         mvc.perform(get("/api/patients"))
            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void browserPreflightFromTheWebAppIsAllowed() throws Exception {
+        mvc.perform(options("/api/patients")
+                .header("Origin", "http://localhost:5173")
+                .header("Access-Control-Request-Method", "POST")
+                .header("Access-Control-Request-Headers", "authorization,content-type"))
+           .andExpect(status().isOk())
+           .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
+    }
+
+    @Test
+    void preflightFromAnotherOriginIsRejected() throws Exception {
+        mvc.perform(options("/api/patients")
+                .header("Origin", "http://evil.example")
+                .header("Access-Control-Request-Method", "POST"))
+           .andExpect(status().isForbidden());
     }
 }

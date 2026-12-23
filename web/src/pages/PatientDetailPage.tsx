@@ -1,0 +1,218 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { medicationApi, patientApi } from '../api/endpoints';
+import type { Day, DoseStatus, ProfileInput } from '../api/types';
+import { useI18n } from '../i18n';
+import { ErrorBox, Field, QueryState, today } from '../components/ui';
+
+type Tab = 'profile' | 'contacts' | 'medicines' | 'today';
+
+export function PatientDetailPage() {
+  const { t } = useI18n();
+  const id = Number(useParams().id);
+  const [tab, setTab] = useState<Tab>('profile');
+  const patients = useQuery({ queryKey: ['patients'], queryFn: patientApi.list });
+  const patient = patients.data?.find(p => p.id === id);
+  const tabs: [Tab, string][] = [['profile', t.profile], ['contacts', t.contacts], ['medicines', t.medicines], ['today', t.today]];
+
+  return (
+    <section>
+      <Link to="/" className="back">&larr; {t.back}</Link>
+      <h2>{patient?.fullName ?? '...'}</h2>
+      {patient && !patient.linked && <InviteCard patientId={id} />}
+      <nav className="tabs" role="tablist">
+        {tabs.map(([k, label]) => (
+          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'tab active' : 'tab'} onClick={() => setTab(k)}>{label}</button>
+        ))}
+      </nav>
+      {tab === 'profile' && <ProfileTab id={id} />}
+      {tab === 'contacts' && <ContactsTab id={id} />}
+      {tab === 'medicines' && <MedicinesTab id={id} />}
+      {tab === 'today' && <TodayTab id={id} />}
+    </section>
+  );
+}
+
+function InviteCard({ patientId }: { patientId: number }) {
+  const { t } = useI18n();
+  const gen = useMutation({ mutationFn: () => patientApi.inviteCode(patientId) });
+  return (
+    <div className="panel invite">
+      <h3>{t.inviteCode}</h3>
+      {gen.data && (
+        <p><span className="code">{gen.data.code}</span> <span className="muted">{t.codeExpires} {new Date(gen.data.expiresAt).toLocaleString()}</span></p>
+      )}
+      <ErrorBox error={gen.error} />
+      <button className="btn" onClick={() => gen.mutate()} disabled={gen.isPending}>{t.generateCode}</button>
+    </div>
+  );
+}
+
+const emptyProfile: ProfileInput = { fullName: '', dateOfBirth: null, gender: null, bloodType: null, diagnosis: null, allergies: null, doctorName: null, doctorPhone: null, notes: null };
+
+function ProfileTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ['profile', id], queryFn: () => patientApi.profile(id) });
+  const [f, setF] = useState<ProfileInput>(emptyProfile);
+  useEffect(() => { if (q.data) { const { id: _id, ...rest } = q.data; setF(rest); } }, [q.data]);
+  const save = useMutation({
+    mutationFn: () => patientApi.updateProfile(id, f),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ['profile', id] }); qc.invalidateQueries({ queryKey: ['patients'] }); },
+  });
+  const text = (k: keyof ProfileInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setF({ ...f, [k]: e.target.value === '' ? null : e.target.value });
+  const val = (k: keyof ProfileInput) => (f[k] as string | null) ?? '';
+
+  if (q.isLoading || q.error) return <QueryState isLoading={q.isLoading} error={q.error} refetch={q.refetch} />;
+  return (
+    <form className="panel" onSubmit={(e: FormEvent) => { e.preventDefault(); save.mutate(); }}>
+      <div className="grid">
+        <Field label={t.fullName}><input required value={f.fullName} onChange={e => setF({ ...f, fullName: e.target.value })} /></Field>
+        <Field label={t.dob}><input type="date" value={val('dateOfBirth')} onChange={text('dateOfBirth')} /></Field>
+        <Field label={t.gender}><input maxLength={10} value={val('gender')} onChange={text('gender')} /></Field>
+        <Field label={t.bloodType}><input maxLength={5} value={val('bloodType')} onChange={text('bloodType')} /></Field>
+        <Field label={t.diagnosis}><input value={val('diagnosis')} onChange={text('diagnosis')} /></Field>
+        <Field label={t.allergies}><input value={val('allergies')} onChange={text('allergies')} /></Field>
+        <Field label={t.doctorName}><input value={val('doctorName')} onChange={text('doctorName')} /></Field>
+        <Field label={t.doctorPhone}><input value={val('doctorPhone')} onChange={text('doctorPhone')} /></Field>
+      </div>
+      <Field label={t.notes}><textarea rows={3} value={val('notes')} onChange={text('notes')} /></Field>
+      <ErrorBox error={save.error} />
+      {save.isSuccess && <p className="ok-text">{t.saved}</p>}
+      <button className="btn primary" disabled={save.isPending}>{t.save}</button>
+    </form>
+  );
+}
+
+function ContactsTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ['contacts', id], queryFn: () => patientApi.contacts(id) });
+  const [f, setF] = useState({ name: '', phone: '', relationship: '' });
+  const refresh = () => qc.invalidateQueries({ queryKey: ['contacts', id] });
+  const add = useMutation({
+    mutationFn: () => patientApi.addContact(id, { name: f.name.trim(), phone: f.phone.trim(), relationship: f.relationship.trim() || null }),
+    onSuccess: () => { setF({ name: '', phone: '', relationship: '' }); refresh(); },
+  });
+  const remove = useMutation({ mutationFn: (cid: number) => patientApi.removeContact(id, cid), onSuccess: refresh });
+  const full = (q.data?.length ?? 0) >= 5;
+
+  return (
+    <div>
+      <QueryState isLoading={q.isLoading} error={q.error} refetch={q.refetch} />
+      <ul className="list">
+        {q.data?.map(c => (
+          <li key={c.id}>
+            <span><strong>{c.name}</strong> <span className="muted">{c.relationship}</span></span>
+            <a href={`tel:${c.phone}`}>{c.phone}</a>
+            <button className="btn danger" aria-label={`${t.delete} ${c.name}`} onClick={() => remove.mutate(c.id)}>{t.delete}</button>
+          </li>
+        ))}
+      </ul>
+      <ErrorBox error={remove.error} />
+      {full ? <p className="muted">{t.contactLimit}</p> : (
+        <form className="panel" onSubmit={(e: FormEvent) => { e.preventDefault(); add.mutate(); }}>
+          <div className="grid">
+            <Field label={t.name}><input required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} /></Field>
+            <Field label={t.phone}><input required value={f.phone} onChange={e => setF({ ...f, phone: e.target.value })} /></Field>
+            <Field label={t.relationship}><input value={f.relationship} onChange={e => setF({ ...f, relationship: e.target.value })} /></Field>
+          </div>
+          <ErrorBox error={add.error} />
+          <button className="btn primary" disabled={add.isPending}>{t.addContact}</button>
+        </form>
+      )}
+    </div>
+  );
+}
+
+const ALL_DAYS: Day[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY'];
+const short = (d: Day) => d.slice(0, 3);
+
+function MedicinesTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ['medications', id], queryFn: () => medicationApi.list(id) });
+  const refresh = () => { qc.invalidateQueries({ queryKey: ['medications', id] }); qc.invalidateQueries({ queryKey: ['doses', id] }); };
+  const [f, setF] = useState({ name: '', dosage: '', instructions: '', time: '08:00' });
+  const add = useMutation({
+    mutationFn: () => medicationApi.create(id, {
+      name: f.name.trim(), dosage: f.dosage.trim(), instructions: f.instructions.trim() || undefined,
+      schedules: f.time ? [{ timeOfDay: f.time }] : [],
+    }),
+    onSuccess: () => { setF({ name: '', dosage: '', instructions: '', time: '08:00' }); refresh(); },
+  });
+  const remove = useMutation({ mutationFn: (mid: number) => medicationApi.remove(mid), onSuccess: refresh });
+  const addTime = useMutation({ mutationFn: (v: { mid: number; time: string }) => medicationApi.addSchedule(v.mid, v.time), onSuccess: refresh });
+  const removeTime = useMutation({ mutationFn: (sid: number) => medicationApi.removeSchedule(sid), onSuccess: refresh });
+  const [newTime, setNewTime] = useState<Record<number, string>>({});
+
+  return (
+    <div>
+      <QueryState isLoading={q.isLoading} error={q.error} refetch={q.refetch} />
+      {q.data?.length === 0 && <p className="muted">{t.noMedicines}</p>}
+      <ul className="cards">
+        {q.data?.map(m => (
+          <li key={m.id} className="card static">
+            <div className="between">
+              <div><strong>{m.name}</strong> <span className="muted">{m.dosage}</span>
+                {m.instructions && <div className="muted">{m.instructions}</div>}</div>
+              <button className="btn danger" onClick={() => { if (window.confirm(t.confirmDelete)) remove.mutate(m.id); }}>{t.delete}</button>
+            </div>
+            <div className="chips">
+              {m.schedules.map(s => (
+                <span className="chip" key={s.id}>
+                  {s.timeOfDay.slice(0, 5)} · {s.daysOfWeek.length === 0 || s.daysOfWeek.length === 7 ? t.everyDay : ALL_DAYS.filter(d => s.daysOfWeek.includes(d)).map(short).join(' ')}
+                  <button aria-label={`${t.delete} ${s.timeOfDay}`} onClick={() => removeTime.mutate(s.id)}>×</button>
+                </span>
+              ))}
+              <form className="inline" onSubmit={(e: FormEvent) => { e.preventDefault(); const v = newTime[m.id]; if (v) addTime.mutate({ mid: m.id, time: v }); }}>
+                <input type="time" aria-label={t.addTime} value={newTime[m.id] ?? ''} onChange={e => setNewTime({ ...newTime, [m.id]: e.target.value })} />
+                <button className="btn">{t.addTime}</button>
+              </form>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <ErrorBox error={remove.error ?? addTime.error ?? removeTime.error} />
+      <form className="panel" onSubmit={(e: FormEvent) => { e.preventDefault(); add.mutate(); }}>
+        <h3>{t.addMedicine}</h3>
+        <div className="grid">
+          <Field label={t.medicine}><input required value={f.name} onChange={e => setF({ ...f, name: e.target.value })} /></Field>
+          <Field label={t.dosage}><input required value={f.dosage} onChange={e => setF({ ...f, dosage: e.target.value })} /></Field>
+          <Field label={t.instructions}><input value={f.instructions} onChange={e => setF({ ...f, instructions: e.target.value })} /></Field>
+          <Field label={t.time}><input type="time" value={f.time} onChange={e => setF({ ...f, time: e.target.value })} /></Field>
+        </div>
+        <ErrorBox error={add.error} />
+        <button className="btn primary" disabled={add.isPending}>{t.addMedicine}</button>
+      </form>
+    </div>
+  );
+}
+
+function TodayTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const [date, setDate] = useState(today());
+  const q = useQuery({ queryKey: ['doses', id, date], queryFn: () => medicationApi.doses(id, date), refetchInterval: 60_000 });
+  return (
+    <div>
+      <Field label={t.date}><input type="date" value={date} onChange={e => e.target.value && setDate(e.target.value)} /></Field>
+      <QueryState isLoading={q.isLoading} error={q.error} refetch={q.refetch} />
+      {q.data?.length === 0 && <p className="muted">{t.noDoses}</p>}
+      <table className="table">
+        <tbody>
+          {q.data?.map(d => (
+            <tr key={d.id}>
+              <td>{d.scheduledAt.slice(11, 16)}</td>
+              <td><strong>{d.medicationName}</strong> <span className="muted">{d.dosage}</span></td>
+              <td><span className={`badge ${statusClass(d.status)}`}>{t[d.status]}</span></td>
+              <td className="muted">{d.actionAt ? d.actionAt.slice(11, 16) : ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+const statusClass = (s: DoseStatus) => ({ TAKEN: 'ok', PENDING: 'wait', SKIPPED: 'skip', MISSED: 'bad' }[s]);
