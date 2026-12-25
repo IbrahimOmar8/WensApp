@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { AdherenceChart } from '../components/AdherenceChart';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { alertApi, appointmentApi, doseApi, locationApi, medicationApi, patientApi, reportApi } from '../api/endpoints';
 import type { Day, DoseStatus, ProfileInput } from '../api/types';
@@ -14,6 +15,10 @@ export function PatientDetailPage() {
   const [tab, setTab] = useState<Tab>('profile');
   const patients = useQuery({ queryKey: ['patients'], queryFn: patientApi.list });
   const patient = patients.data?.find(p => p.id === id);
+  // Checked in the background so the Alerts tab shows a number even when another tab is open.
+  const alerts = useQuery({ queryKey: ['alerts', id], queryFn: () => alertApi.list(id), refetchInterval: 30_000 });
+  const openAlerts = alerts.data?.filter(a => a.status === 'OPEN').length ?? 0;
+  const hasOpenSos = alerts.data?.some(a => a.status === 'OPEN' && a.type === 'SOS') ?? false;
   const tabs: [Tab, string][] = [['profile', t.profile], ['contacts', t.contacts], ['medicines', t.medicines], ['today', t.today], ['alerts', t.alerts], ['appointments', t.appointments], ['location', t.location], ['report', t.report]];
 
   return (
@@ -23,7 +28,10 @@ export function PatientDetailPage() {
       {patient && !patient.linked && <InviteCard patientId={id} />}
       <nav className="tabs" role="tablist">
         {tabs.map(([k, label]) => (
-          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'tab active' : 'tab'} onClick={() => setTab(k)}>{label}</button>
+          <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'tab active' : 'tab'} onClick={() => setTab(k)}>
+            {label}
+            {k === 'alerts' && openAlerts > 0 && <span className={hasOpenSos ? 'badge bad count' : 'badge wait count'} aria-label={`${openAlerts} ${t.open}`}>{openAlerts}</span>}
+          </button>
         ))}
       </nav>
       {tab === 'profile' && <ProfileTab id={id} />}
@@ -337,6 +345,8 @@ function ReportTab({ id }: { id: number }) {
           <h3>{q.data.patientName} · {q.data.from} – {q.data.to}</h3>
           <p className="big-percent" aria-label={t.adherence}>{q.data.percent}%</p>
           <p className="muted">{t.taken} {q.data.totals.taken} · {t.skipped} {q.data.totals.skipped} · {t.missed} {q.data.totals.missed}</p>
+          <h4>{t.dailyChart}</h4>
+          <AdherenceChart days={q.data.days} labels={{ taken: t.taken, skipped: t.skipped, missed: t.missed, title: t.dailyChart }} />
           <table className="table">
             <thead><tr><th>{t.medicine}</th><th>{t.taken}</th><th>{t.skipped}</th><th>{t.missed}</th><th>%</th></tr></thead>
             <tbody>

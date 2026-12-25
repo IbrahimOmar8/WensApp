@@ -30,9 +30,9 @@ The dev server forwards `/api` to `http://localhost:8080`, so no CORS setup is n
 | tab Emergency contacts | list, add (max 5), delete | `/api/patients/{id}/contacts` |
 | tab Medicines | medicines with times | `/api/patients/{id}/medications`, `/api/medications/{id}`, `/api/schedules/{id}` |
 | tab Today | doses of a day with status; record a pending or missed dose as taken | `GET /api/patients/{id}/doses?date=`, `POST /api/doses/{id}/action` |
-| tab Alerts | missed-dose inbox, acknowledge | `GET /api/patients/{id}/alerts`, `POST /api/alerts/{id}/ack` |
+| tab Alerts | inbox with acknowledge; the tab shows the number of open alerts (red when one is an SOS) and checks every 30 seconds | `GET /api/patients/{id}/alerts`, `POST /api/alerts/{id}/ack` |
 | tab Location | last known position on a map, battery, link to maps | `GET /api/patients/{id}/location/latest` |
-| tab Report | adherence per medicine and per day, print or save as PDF | `GET /api/patients/{id}/reports/adherence` |
+| tab Report | adherence per medicine and per day, bar chart of doses per day, print or save as PDF | `GET /api/patients/{id}/reports/adherence` |
 | tab Appointments | upcoming appointments, add, delete | `/api/patients/{id}/appointments`, `/api/appointments/{id}` |
 
 English and Arabic (RTL) are switched from the top bar.

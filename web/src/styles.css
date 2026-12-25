@@ -48,3 +48,9 @@ a { color:var(--blue); }
   body { background:#fff; }
   .page { max-width:none; margin:0; }
 }
+
+.badge.count { margin-inline-start:.4rem; padding:.05rem .5rem; }
+.chart { margin:.5rem 0 1rem; background:#fff; border:1px solid var(--line); border-radius:8px; padding:.6rem; }
+.chart svg { width:100%; max-width:640px; height:auto; display:block; }
+.legend { display:flex; gap:1rem; font-size:.85rem; color:var(--muted); margin-top:.3rem; }
+.legend i { display:inline-block; width:.8rem; height:.8rem; border-radius:2px; vertical-align:middle; }

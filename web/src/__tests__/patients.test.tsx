@@ -134,3 +134,38 @@ test('report tab shows adherence per medicine', async () => {
   expect(await screen.findByText('75%', { selector: 'p' })).toBeInTheDocument();
   expect(screen.getByText('Donepezil')).toBeInTheDocument();
 });
+
+test('report tab draws one stacked bar per day', async () => {
+  const report = { patientName: 'Mona', from: '2030-01-01', to: '2030-01-02', totals: { taken: 3, skipped: 0, missed: 1 }, percent: 75, medications: [],
+    days: [{ date: '2030-01-01', counts: { taken: 2, skipped: 0, missed: 1 }, percent: 66 }, { date: '2030-01-02', counts: { taken: 1, skipped: 0, missed: 0 }, percent: 100 }] };
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+  });
+  const original = globalThis.fetch;
+  globalThis.fetch = vi.fn(async (url: string, init?: RequestInit) =>
+    String(url).startsWith('/api/patients/5/reports/adherence') ? new Response(JSON.stringify(report)) : original(url, init)) as unknown as typeof fetch;
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Report' }));
+  expect(await screen.findByRole('img', { name: 'Doses per day' })).toBeInTheDocument();
+  expect(screen.getByTestId('bar-2030-01-01-taken')).toBeInTheDocument();
+  expect(screen.getByTestId('bar-2030-01-01-missed')).toBeInTheDocument();
+  expect(screen.queryByTestId('bar-2030-01-02-missed')).toBeNull();
+  // two taken doses are twice as tall as one
+  const h = (id: string) => Number(screen.getByTestId(id).getAttribute('height'));
+  expect(h('bar-2030-01-01-taken')).toBeCloseTo(2 * h('bar-2030-01-02-taken'));
+});
+
+test('the Alerts tab shows the number of open alerts while another tab is open', async () => {
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    'GET /api/patients/5/alerts': { body: [
+      { id: 1, type: 'SOS', status: 'OPEN', message: 'SOS', createdAt: '2030-01-01T08:31:00', acknowledgedBy: null },
+      { id: 2, type: 'MISSED_DOSE', status: 'OPEN', message: 'x', createdAt: '2030-01-01T08:31:00', acknowledgedBy: null },
+      { id: 3, type: 'MISSED_DOSE', status: 'ACKNOWLEDGED', message: 'y', createdAt: '2030-01-01T08:31:00', acknowledgedBy: 1 },
+    ] },
+  });
+  renderApp(patientRoute, '/patients/5');
+  expect(await screen.findByLabelText('2 Open')).toHaveTextContent('2');
+});
