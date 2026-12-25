@@ -45,6 +45,8 @@ class PatientDetailScreen extends ConsumerWidget {
               (Icons.today, l10n.dosesToday, 'doses'),
               (Icons.notifications_active, l10n.alerts, 'alerts'),
               (Icons.event, l10n.appointments, 'appointments'),
+              (Icons.location_on, l10n.location, 'location'),
+              (Icons.assessment, l10n.report, 'report'),
             ])
               Card(
                 child: ListTile(

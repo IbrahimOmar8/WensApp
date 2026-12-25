@@ -80,3 +80,18 @@ Not covered by the automated tests: the real alarm on a phone (battery saving, r
 1. Start MySQL and the backend (see the root README).
 2. Emulator: `flutter run`. The app uses `http://10.0.2.2:8080` by default.
 3. Real phone on the same Wi-Fi: `flutter run --dart-define=API_BASE_URL=http://<computer-ip>:8080`.
+
+## Sprint 4: location, SOS and report
+
+| Screen | Who | Endpoints |
+|---|---|---|
+| Consent dialog, then the position is sent every 5 minutes while the app is open | patient | `POST /api/patients/{id}/location` |
+| SOS button: hold for 3 seconds | patient | `POST /api/patients/{id}/sos` |
+| Last known location, open in maps | caregiver | `GET /api/patients/{id}/location/latest` |
+| Adherence report for 7 or 30 days, share as PDF | caregiver | `GET /api/patients/{id}/reports/adherence` |
+
+- The consent answer is saved on the phone (`LocationConsentStore`). Without consent nothing is sent. The SOS still works: it sends the position if there is one and the alert in any case.
+- `PatientSafetyPanel` sends the position only while the app is open. Tracking in the background needs a foreground service; it is left out of this version.
+- The server removes location records older than 7 days (BR-07).
+- Maps are opened in the Google Maps app or the browser, so no map key is needed. The web dashboard shows an OpenStreetMap frame.
+- The PDF is built with the `pdf` package and shared with `printing`. The text is English because the default PDF font has no Arabic letters.

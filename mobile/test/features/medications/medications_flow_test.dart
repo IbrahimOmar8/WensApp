@@ -10,6 +10,7 @@ import 'package:wens_mobile/features/patients/presentation/providers/patients_pr
 
 import 'package:wens_mobile/features/reminders/presentation/providers/reminders_providers.dart';
 
+import '../../support/fake_location.dart';
 import '../../support/fake_medications.dart';
 import '../../support/fake_reminders.dart';
 import '../../support/fake_patients.dart';
@@ -32,6 +33,7 @@ Future<void> _pump(
         medicationsRepositoryProvider.overrideWithValue(meds),
         reminderSchedulerProvider.overrideWithValue(RecordingScheduler()),
         pendingActionsStoreProvider.overrideWithValue(MemoryPendingStore()),
+        ...locationOverrides(),
       ],
       child: const WensApp(),
     ),

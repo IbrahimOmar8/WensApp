@@ -120,5 +120,22 @@
   "appointmentPlace": "Place",
   "appointmentDateTime": "Date and time",
   "appointmentInPast": "Choose a time in the future.",
-  "dosesToday": "Doses today"
+  "dosesToday": "Doses today",
+  "location": "Location",
+  "noLocationYet": "The patient device has not sent a location yet.",
+  "lastSeen": "Last seen",
+  "battery": "Battery",
+  "openInMaps": "Open in maps",
+  "locationConsentTitle": "Share your location?",
+  "locationConsentBody": "Your family can see where you are, so they can help if you get lost. You can say no.",
+  "notNow": "Not now",
+  "agree": "Agree",
+  "sosHold": "Hold for 3 seconds to ask for help",
+  "sosKeepHolding": "Keep holding...",
+  "sosSent": "Help is on the way. Your family was alerted.",
+  "report": "Report",
+  "sharePdf": "Share as PDF",
+  "last7Days": "7 days",
+  "last30Days": "30 days",
+  "noReportData": "No doses in this period."
 }

@@ -8,7 +8,9 @@ import 'package:wens_mobile/features/patients/presentation/providers/patients_pr
 
 import 'package:wens_mobile/features/medications/presentation/providers/medications_providers.dart';
 
+import '../../support/fake_location.dart';
 import '../../support/fake_medications.dart';
+import '../../support/fake_reminders.dart';
 import '../../support/fake_patients.dart';
 import '../../support/fakes.dart';
 
@@ -19,6 +21,8 @@ Future<void> _pump(WidgetTester tester, {required FakeAuthRepository auth, requi
         authRepositoryProvider.overrideWithValue(auth),
         patientsRepositoryProvider.overrideWithValue(patients),
         medicationsRepositoryProvider.overrideWithValue(meds ?? FakeMedicationsRepository()),
+        ...locationOverrides(),
+        ...reminderOverrides(),
       ],
       child: const WensApp(),
     ),
@@ -45,6 +49,10 @@ void main() {
     });
 
     testWidgets('opens a patient, generates an invitation code and adds a contact', (tester) async {
+      // The detail screen has grown with the shortcuts of Sprint 3 and 4, so use a tall screen.
+      tester.view.physicalSize = const Size(900, 3200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
       final patients = FakePatientsRepository(
         patients: [const Patient(id: 7, fullName: 'Laila Samy', linked: false)],
       );

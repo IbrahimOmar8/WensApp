@@ -16,6 +16,7 @@ import 'package:wens_mobile/features/reminders/presentation/providers/reminders_
 
 import 'package:wens_mobile/features/reminders/domain/pending_dose_action.dart';
 import '../../support/fake_alerts_appointments.dart';
+import '../../support/fake_location.dart';
 import '../../support/fake_medications.dart';
 import '../../support/fake_patients.dart';
 import '../../support/fake_reminders.dart';
@@ -44,6 +45,7 @@ Future<void> _pump(
         appointmentsRepositoryProvider.overrideWithValue(appointments ?? FakeAppointmentsRepository()),
         reminderSchedulerProvider.overrideWithValue(scheduler ?? RecordingScheduler()),
         pendingActionsStoreProvider.overrideWithValue(store ?? MemoryPendingStore()),
+        ...locationOverrides(),
       ],
       child: const WensApp(),
     ),

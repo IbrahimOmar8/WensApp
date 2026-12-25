@@ -6,6 +6,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/failure_l10n.dart';
 import '../../../auth/presentation/providers/auth_providers.dart';
 import '../../../patients/presentation/providers/patients_providers.dart';
+import '../../../location/presentation/widgets/patient_safety_panel.dart';
 import '../../../medications/presentation/widgets/today_dose_list.dart';
 import '../widgets/link_device_view.dart';
 
@@ -67,6 +68,8 @@ class PatientHomeScreen extends ConsumerWidget {
                           Text(l10n.todayTitle, textAlign: TextAlign.center, style: textTheme.titleLarge),
                           const SizedBox(height: 8),
                           Expanded(child: TodayDoseList(patientId: patient.id)),
+                          const SizedBox(height: 8),
+                          PatientSafetyPanel(patientId: patient.id),
                         ],
                       ),
                     ),

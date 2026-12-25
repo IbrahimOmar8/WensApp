@@ -113,5 +113,22 @@
   "appointmentPlace": "المكان",
   "appointmentDateTime": "التاريخ والوقت",
   "appointmentInPast": "اختر وقتاً في المستقبل.",
-  "dosesToday": "جرعات اليوم"
+  "dosesToday": "جرعات اليوم",
+  "location": "الموقع",
+  "noLocationYet": "لم يرسل جهاز المريض موقعاً بعد.",
+  "lastSeen": "آخر ظهور",
+  "battery": "البطارية",
+  "openInMaps": "فتح في الخرائط",
+  "locationConsentTitle": "مشاركة موقعك؟",
+  "locationConsentBody": "يستطيع أهلك رؤية مكانك لمساعدتك إذا ضللت الطريق. يمكنك الرفض.",
+  "notNow": "ليس الآن",
+  "agree": "موافق",
+  "sosHold": "اضغط 3 ثوانٍ لطلب المساعدة",
+  "sosKeepHolding": "استمر في الضغط...",
+  "sosSent": "المساعدة في الطريق. تم تنبيه أهلك.",
+  "report": "التقرير",
+  "sharePdf": "مشاركة PDF",
+  "last7Days": "7 أيام",
+  "last30Days": "30 يوماً",
+  "noReportData": "لا توجد جرعات في هذه الفترة."
 }

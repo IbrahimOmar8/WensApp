@@ -336,4 +336,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dosesToday => 'جرعات اليوم';
+
+  @override
+  String get location => 'الموقع';
+
+  @override
+  String get noLocationYet => 'لم يرسل جهاز المريض موقعاً بعد.';
+
+  @override
+  String get lastSeen => 'آخر ظهور';
+
+  @override
+  String get battery => 'البطارية';
+
+  @override
+  String get openInMaps => 'فتح في الخرائط';
+
+  @override
+  String get locationConsentTitle => 'مشاركة موقعك؟';
+
+  @override
+  String get locationConsentBody =>
+      'يستطيع أهلك رؤية مكانك لمساعدتك إذا ضللت الطريق. يمكنك الرفض.';
+
+  @override
+  String get notNow => 'ليس الآن';
+
+  @override
+  String get agree => 'موافق';
+
+  @override
+  String get sosHold => 'اضغط 3 ثوانٍ لطلب المساعدة';
+
+  @override
+  String get sosKeepHolding => 'استمر في الضغط...';
+
+  @override
+  String get sosSent => 'المساعدة في الطريق. تم تنبيه أهلك.';
+
+  @override
+  String get report => 'التقرير';
+
+  @override
+  String get sharePdf => 'مشاركة PDF';
+
+  @override
+  String get last7Days => '7 أيام';
+
+  @override
+  String get last30Days => '30 يوماً';
+
+  @override
+  String get noReportData => 'لا توجد جرعات في هذه الفترة.';
 }

@@ -10,7 +10,9 @@ import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/alerts/presentation/screens/alerts_screen.dart';
 import '../features/appointments/presentation/screens/appointments_screen.dart';
 import '../features/caregiver/presentation/screens/caregiver_home_screen.dart';
+import '../features/location/presentation/screens/location_screen.dart';
 import '../features/medications/presentation/screens/caregiver_doses_screen.dart';
+import '../features/reports/presentation/screens/report_screen.dart';
 import '../features/reminders/presentation/screens/reminder_screen.dart';
 import '../features/medications/presentation/screens/medications_screen.dart';
 import '../features/patient/presentation/screens/patient_home_screen.dart';
@@ -76,6 +78,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'alerts',
                 builder: (_, state) => AlertsScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
+              GoRoute(
+                path: 'location',
+                builder: (_, state) => LocationScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
+              GoRoute(
+                path: 'report',
+                builder: (_, state) => ReportScreen(patientId: int.parse(state.pathParameters['id']!)),
               ),
               GoRoute(
                 path: 'appointments',

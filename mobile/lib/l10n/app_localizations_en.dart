@@ -338,4 +338,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dosesToday => 'Doses today';
+
+  @override
+  String get location => 'Location';
+
+  @override
+  String get noLocationYet => 'The patient device has not sent a location yet.';
+
+  @override
+  String get lastSeen => 'Last seen';
+
+  @override
+  String get battery => 'Battery';
+
+  @override
+  String get openInMaps => 'Open in maps';
+
+  @override
+  String get locationConsentTitle => 'Share your location?';
+
+  @override
+  String get locationConsentBody =>
+      'Your family can see where you are, so they can help if you get lost. You can say no.';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get agree => 'Agree';
+
+  @override
+  String get sosHold => 'Hold for 3 seconds to ask for help';
+
+  @override
+  String get sosKeepHolding => 'Keep holding...';
+
+  @override
+  String get sosSent => 'Help is on the way. Your family was alerted.';
+
+  @override
+  String get report => 'Report';
+
+  @override
+  String get sharePdf => 'Share as PDF';
+
+  @override
+  String get last7Days => '7 days';
+
+  @override
+  String get last30Days => '30 days';
+
+  @override
+  String get noReportData => 'No doses in this period.';
 }

@@ -736,6 +736,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Doses today'**
   String get dosesToday;
+
+  /// No description provided for @location.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get location;
+
+  /// No description provided for @noLocationYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The patient device has not sent a location yet.'**
+  String get noLocationYet;
+
+  /// No description provided for @lastSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen'**
+  String get lastSeen;
+
+  /// No description provided for @battery.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery'**
+  String get battery;
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps'**
+  String get openInMaps;
+
+  /// No description provided for @locationConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your location?'**
+  String get locationConsentTitle;
+
+  /// No description provided for @locationConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your family can see where you are, so they can help if you get lost. You can say no.'**
+  String get locationConsentBody;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @agree.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get agree;
+
+  /// No description provided for @sosHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold for 3 seconds to ask for help'**
+  String get sosHold;
+
+  /// No description provided for @sosKeepHolding.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep holding...'**
+  String get sosKeepHolding;
+
+  /// No description provided for @sosSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Help is on the way. Your family was alerted.'**
+  String get sosSent;
+
+  /// No description provided for @report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get report;
+
+  /// No description provided for @sharePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as PDF'**
+  String get sharePdf;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get last7Days;
+
+  /// No description provided for @last30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get last30Days;
+
+  /// No description provided for @noReportData.
+  ///
+  /// In en, this message translates to:
+  /// **'No doses in this period.'**
+  String get noReportData;
 }
 
 class _AppLocalizationsDelegate
