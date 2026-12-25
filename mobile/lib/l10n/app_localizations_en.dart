@@ -390,4 +390,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noReportData => 'No doses in this period.';
+
+  @override
+  String get openAlerts => 'Open alerts';
 }

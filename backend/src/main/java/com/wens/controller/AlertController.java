@@ -50,4 +50,10 @@ public class AlertController {
     public void registerDevice(@AuthenticationPrincipal AuthUser user, @Valid @RequestBody DeviceRequest r) {
         devices.register(user, r);
     }
+
+    @DeleteMapping("/devices/{token}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void unregisterDevice(@AuthenticationPrincipal AuthUser user, @PathVariable String token) {
+        devices.unregister(user, token);
+    }
 }

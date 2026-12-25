@@ -388,4 +388,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noReportData => 'لا توجد جرعات في هذه الفترة.';
+
+  @override
+  String get openAlerts => 'فتح التنبيهات';
 }

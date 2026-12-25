@@ -8,6 +8,7 @@ import '../../data/datasources/auth_remote_data_source.dart';
 import '../../data/repositories/auth_repository_impl.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
+import '../../../push/presentation/providers/push_providers.dart';
 
 final authRemoteDataSourceProvider = Provider<AuthRemoteDataSource>(
   (ref) => AuthRemoteDataSourceImpl(ref.watch(dioProvider)),
@@ -59,6 +60,13 @@ class AuthController extends AsyncNotifier<AuthUser?> {
   }
 
   Future<void> logout() async {
+    // Remove this phone from the server first, while the session is still valid, so the next
+    // person who logs in here does not receive the alerts of this user.
+    final token = ref.read(pushTokenHolderProvider).value;
+    if (token != null) {
+      await ref.read(devicesRepositoryProvider).unregister(token);
+      ref.read(pushTokenHolderProvider).value = null;
+    }
     await ref.read(authRepositoryProvider).logout();
     state = const AsyncData(null);
   }

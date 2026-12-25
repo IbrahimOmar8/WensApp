@@ -214,4 +214,15 @@ class DoseActionAndAlertTest {
         assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM device_token WHERE fcm_token = 'shared-phone-token'", Integer.class));
         call(post("/api/devices"), b, "{\"fcmToken\":\"\"}", 400);
     }
+
+    @Test
+    void logoutRemovesOnlyTheTokenOfThatUser() throws Exception {
+        String a = register("d3@example.com", "CAREGIVER");
+        String b = register("d4@example.com", "CAREGIVER");
+        call(post("/api/devices"), a, "{\"fcmToken\":\"token-of-a\"}", 204);
+        call(delete("/api/devices/token-of-a"), b, null, 204);
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM device_token WHERE fcm_token = 'token-of-a'", Integer.class));
+        call(delete("/api/devices/token-of-a"), a, null, 204);
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM device_token WHERE fcm_token = 'token-of-a'", Integer.class));
+    }
 }

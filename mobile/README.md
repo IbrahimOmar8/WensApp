@@ -95,3 +95,7 @@ Not covered by the automated tests: the real alarm on a phone (battery saving, r
 - The server removes location records older than 7 days (BR-07).
 - Maps are opened in the Google Maps app or the browser, so no map key is needed. The web dashboard shows an OpenStreetMap frame.
 - The PDF is built with the `pdf` package and shared with `printing`. The text is English because the default PDF font has no Arabic letters.
+
+## Push messages
+
+`features/push/` registers the phone with the server and handles incoming messages. It stays off until `android/app/google-services.json` exists. See `docs/FCM_SETUP.md`.

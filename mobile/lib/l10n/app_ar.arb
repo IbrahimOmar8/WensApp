@@ -130,5 +130,6 @@
   "sharePdf": "مشاركة PDF",
   "last7Days": "7 أيام",
   "last30Days": "30 يوماً",
-  "noReportData": "لا توجد جرعات في هذه الفترة."
+  "noReportData": "لا توجد جرعات في هذه الفترة.",
+  "openAlerts": "فتح التنبيهات"
 }

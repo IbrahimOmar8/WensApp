@@ -29,4 +29,9 @@ public class DeviceService {
                 t -> t.assign(user.id(), platform, now),
                 () -> tokens.save(new DeviceToken(user.id(), r.fcmToken(), platform, now)));
     }
+
+    /** Removes the token of this phone when the user logs out, so the next user does not get the previous user's alerts. */
+    public void unregister(AuthUser user, String fcmToken) {
+        tokens.findByFcmToken(fcmToken).filter(t -> t.getUserId().equals(user.id())).ifPresent(tokens::delete);
+    }
 }

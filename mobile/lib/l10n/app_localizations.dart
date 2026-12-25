@@ -838,6 +838,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No doses in this period.'**
   String get noReportData;
+
+  /// No description provided for @openAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Open alerts'**
+  String get openAlerts;
 }
 
 class _AppLocalizationsDelegate

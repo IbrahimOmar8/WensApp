@@ -137,5 +137,6 @@
   "sharePdf": "Share as PDF",
   "last7Days": "7 days",
   "last30Days": "30 days",
-  "noReportData": "No doses in this period."
+  "noReportData": "No doses in this period.",
+  "openAlerts": "Open alerts"
 }

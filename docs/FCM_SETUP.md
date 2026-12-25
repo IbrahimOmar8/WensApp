@@ -11,11 +11,19 @@ The backend already sends push messages through `FcmPushService`. It is used whe
 
 Messages sent: missed dose (normal priority), appointment reminders (normal), SOS (high priority).
 
-## Mobile (not done yet)
+## Mobile
 
-1. Download `google-services.json` from the Firebase console into `mobile/android/app/`.
-2. `flutter pub add firebase_core firebase_messaging`, then add the Google services Gradle plugin as in the FlutterFire guide.
-3. After login, get the token with `FirebaseMessaging.instance.getToken()` and send it with `POST /api/devices` `{ "fcmToken": "...", "platform": "ANDROID" }`. Send it again when `onTokenRefresh` fires.
-4. Handle a tap on a push of type `SOS` or `MISSED_DOSE` by opening the alerts screen of `data.patientId`.
+The code is in `mobile/lib/features/push/` and is already part of the app:
 
-Step 1 to 4 need the Firebase project, so they are left until it exists.
+- `PushListener` (wrapped around the whole app) starts Firebase after login, asks for the notification permission, sends the token with `POST /api/devices`, and sends it again when it refreshes.
+- A message that arrives while the app is open is shown as a snack bar. For a caregiver it has an "Open alerts" button. A tap on a notification (app in background or closed) opens the alerts of that patient.
+- On logout the token is removed with `DELETE /api/devices/{token}`, so the next person on the phone does not receive these alerts.
+- Without `google-services.json` the app builds and runs normally; push is just off (`FirebasePushMessaging.start()` returns false). The Gradle plugin `com.google.gms.google-services` is applied only when the file exists.
+
+What you do once the Firebase project exists:
+
+1. In the Firebase console add an Android app with the package name `com.wens.wens_mobile` and download `google-services.json` into `mobile/android/app/` (the file is in `.gitignore`).
+2. `flutter run` or `flutter build apk`. Log in on the phone, then check `select * from device_token` on the server for the new row.
+3. Start the backend with `WENS_FCM_CREDENTIALS` and trigger an SOS from a patient phone; the caregiver phone should show the notification, also with the app closed.
+
+Not verified yet: this part could not be built or run in the development container (no Android SDK, no Firebase project). It passes the Flutter analyzer and widget tests with a fake push service.
