@@ -3,6 +3,7 @@ package com.wens.job;
 import com.wens.entity.PatientProfile;
 import com.wens.repository.PatientProfileRepository;
 import com.wens.service.DoseGenerator;
+import com.wens.service.LocationService;
 import com.wens.service.AppointmentReminderService;
 import com.wens.service.MissedDoseService;
 import java.time.Clock;
@@ -19,13 +20,15 @@ public class ScheduledJobs {
 
     private final MissedDoseService missed;
     private final AppointmentReminderService appointmentReminders;
+    private final LocationService locations;
     private final DoseGenerator generator;
     private final PatientProfileRepository patients;
     private final Clock clock;
 
-    public ScheduledJobs(MissedDoseService missed, AppointmentReminderService appointmentReminders, DoseGenerator generator, PatientProfileRepository patients, Clock clock) {
+    public ScheduledJobs(MissedDoseService missed, AppointmentReminderService appointmentReminders, LocationService locations, DoseGenerator generator, PatientProfileRepository patients, Clock clock) {
         this.missed = missed;
         this.appointmentReminders = appointmentReminders;
+        this.locations = locations;
         this.generator = generator;
         this.patients = patients;
         this.clock = clock;
@@ -54,6 +57,19 @@ public class ScheduledJobs {
             }
         } catch (RuntimeException e) {
             log.error("Appointment reminder job failed", e);
+        }
+    }
+
+    /** Every night at 03:00 (BR-07). */
+    @Scheduled(cron = "0 0 3 * * *")
+    public void purgeOldLocations() {
+        try {
+            int n = locations.purgeOld();
+            if (n > 0) {
+                log.info("{} old location record(s) removed", n);
+            }
+        } catch (RuntimeException e) {
+            log.error("Location cleanup failed", e);
         }
     }
 
