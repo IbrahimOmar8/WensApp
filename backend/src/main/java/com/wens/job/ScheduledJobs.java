@@ -3,6 +3,7 @@ package com.wens.job;
 import com.wens.entity.PatientProfile;
 import com.wens.repository.PatientProfileRepository;
 import com.wens.service.DoseGenerator;
+import com.wens.service.AppointmentReminderService;
 import com.wens.service.MissedDoseService;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -17,12 +18,14 @@ public class ScheduledJobs {
     private static final Logger log = LoggerFactory.getLogger(ScheduledJobs.class);
 
     private final MissedDoseService missed;
+    private final AppointmentReminderService appointmentReminders;
     private final DoseGenerator generator;
     private final PatientProfileRepository patients;
     private final Clock clock;
 
-    public ScheduledJobs(MissedDoseService missed, DoseGenerator generator, PatientProfileRepository patients, Clock clock) {
+    public ScheduledJobs(MissedDoseService missed, AppointmentReminderService appointmentReminders, DoseGenerator generator, PatientProfileRepository patients, Clock clock) {
         this.missed = missed;
+        this.appointmentReminders = appointmentReminders;
         this.generator = generator;
         this.patients = patients;
         this.clock = clock;
@@ -38,6 +41,19 @@ public class ScheduledJobs {
             }
         } catch (RuntimeException e) {
             log.error("Missed dose job failed", e);
+        }
+    }
+
+    /** Every minute (FR-23). */
+    @Scheduled(initialDelay = 60_000, fixedDelay = 60_000)
+    public void sendAppointmentReminders() {
+        try {
+            int n = appointmentReminders.sendDue();
+            if (n > 0) {
+                log.info("{} appointment reminder(s) sent", n);
+            }
+        } catch (RuntimeException e) {
+            log.error("Appointment reminder job failed", e);
         }
     }
 

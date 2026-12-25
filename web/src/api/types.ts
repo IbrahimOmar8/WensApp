@@ -30,3 +30,8 @@ export interface Dose {
 }
 
 export interface ApiErrorBody { message?: string; fields?: Record<string, string> }
+
+export type AlertType = 'MISSED_DOSE' | 'SOS';
+export interface Alert { id: number; type: AlertType; status: 'OPEN' | 'ACKNOWLEDGED'; message: string; createdAt: string; acknowledgedBy: number | null }
+export interface Appointment { id: number; title: string; dateTime: string; place: string | null; notes: string | null }
+export interface AppointmentInput { title: string; dateTime: string; place?: string; notes?: string }

@@ -1,7 +1,7 @@
 import { del, get, post, put } from './client';
 import type {
   AuthResponse, Contact, ContactInput, Dose, InviteCode, Medication, MedicationInput, Patient, Profile,
-  ProfileInput, RegisterRequest, Day,
+  ProfileInput, RegisterRequest, Day, Alert, Appointment, AppointmentInput,
 } from './types';
 
 export const authApi = {
@@ -30,4 +30,20 @@ export const medicationApi = {
     post<Medication>(`/medications/${id}/schedules`, { timeOfDay, daysOfWeek }),
   removeSchedule: (id: number) => del<void>(`/schedules/${id}`),
   doses: (patientId: number, date: string) => get<Dose[]>(`/patients/${patientId}/doses?date=${date}`),
+};
+
+export const doseApi = {
+  /** A caregiver records a dose for the patient (US-17). */
+  take: (id: number) => post<Dose>(`/doses/${id}/action`, { action: 'TAKEN' }),
+};
+
+export const alertApi = {
+  list: (patientId: number) => get<Alert[]>(`/patients/${patientId}/alerts`),
+  acknowledge: (id: number) => post<Alert>(`/alerts/${id}/ack`),
+};
+
+export const appointmentApi = {
+  list: (patientId: number) => get<Appointment[]>(`/patients/${patientId}/appointments`),
+  create: (patientId: number, a: AppointmentInput) => post<Appointment>(`/patients/${patientId}/appointments`, a),
+  remove: (id: number) => del<void>(`/appointments/${id}`),
 };

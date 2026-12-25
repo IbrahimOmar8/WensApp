@@ -50,3 +50,47 @@ test('medicines tab lists schedules and the today tab shows dose status', async 
   expect(await screen.findByText('Donepezil')).toBeInTheDocument();
   expect(screen.getByText(/08:00 · Every day/)).toBeInTheDocument();
 });
+
+const profile = { id: 5, fullName: 'Mona', dateOfBirth: null, gender: null, bloodType: null, diagnosis: null, allergies: null, doctorName: null, doctorPhone: null, notes: null };
+const patientRoute = <Routes><Route path="/patients/:id" element={<PatientDetailPage />} /></Routes>;
+
+test('alerts tab acknowledges an open alert', async () => {
+  const calls = mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    'GET /api/patients/5/alerts': { body: [{ id: 7, type: 'MISSED_DOSE', status: 'OPEN', message: 'Missed dose: Donepezil 5 mg at 08:00', createdAt: '2030-01-01T08:31:00', acknowledgedBy: null }] },
+    'POST /api/alerts/7/ack': { body: { id: 7, type: 'MISSED_DOSE', status: 'ACKNOWLEDGED', message: 'x', createdAt: '2030-01-01T08:31:00', acknowledgedBy: 1 } },
+  });
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Alerts' }));
+  await screen.findByText(/Missed dose: Donepezil/);
+  await userEvent.click(screen.getByRole('button', { name: 'Acknowledge' }));
+  expect(calls.some(c => c.method === 'POST' && c.url === '/api/alerts/7/ack')).toBe(true);
+});
+
+test('appointments tab lists upcoming appointments', async () => {
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    'GET /api/patients/5/appointments': { body: [{ id: 2, title: 'Neurologist', dateTime: '2030-05-01T10:30:00', place: 'Dar El Fouad', notes: null }] },
+  });
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Appointments' }));
+  expect(await screen.findByText('Neurologist')).toBeInTheDocument();
+  expect(screen.getByText('Dar El Fouad')).toBeInTheDocument();
+});
+
+test('caregiver can record a missed dose as taken', async () => {
+  const today = new Date(); const d = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+  const calls = mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    [`GET /api/patients/5/doses?date=${d}`]: { body: [{ id: 11, medicationId: 9, medicationName: 'Donepezil', dosage: '5 mg', scheduledAt: `${d}T08:00:00`, status: 'MISSED', actionAt: null }] },
+    'POST /api/doses/11/action': { body: { id: 11, medicationId: 9, medicationName: 'Donepezil', dosage: '5 mg', scheduledAt: `${d}T08:00:00`, status: 'TAKEN', actionAt: `${d}T09:00:00` } },
+  });
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Today' }));
+  await userEvent.click(await screen.findByRole('button', { name: 'Mark as taken' }));
+  const post = calls.find(c => c.url === '/api/doses/11/action');
+  expect(JSON.parse(post!.body!)).toEqual({ action: 'TAKEN' });
+});
