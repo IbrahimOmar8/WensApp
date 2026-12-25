@@ -275,4 +275,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String deleteMedicineQuestion(String name) {
     return 'Delete $name?';
   }
+
+  @override
+  String get reminderTitle => 'Time for your medicine';
+
+  @override
+  String get doseTaken => 'I took it';
+
+  @override
+  String get doseSnooze => 'Remind me in 10 minutes';
+
+  @override
+  String get doseSkip => 'Skip this dose';
+
+  @override
+  String get snoozeLimit => 'You cannot postpone this dose again.';
+
+  @override
+  String get actionSaved => 'Done. It will be sent when you are online.';
+
+  @override
+  String get actionSent => 'Done.';
+
+  @override
+  String get alreadyAnswered => 'This dose was already answered.';
+
+  @override
+  String get markTaken => 'Mark as taken';
+
+  @override
+  String get alerts => 'Alerts';
+
+  @override
+  String get noAlerts => 'No alerts.';
+
+  @override
+  String get acknowledge => 'Acknowledge';
+
+  @override
+  String get acknowledged => 'Acknowledged';
+
+  @override
+  String get appointments => 'Appointments';
+
+  @override
+  String get noAppointments => 'No upcoming appointments.';
+
+  @override
+  String get addAppointment => 'Add appointment';
+
+  @override
+  String get appointmentTitle => 'Title';
+
+  @override
+  String get appointmentPlace => 'Place';
+
+  @override
+  String get appointmentDateTime => 'Date and time';
+
+  @override
+  String get appointmentInPast => 'Choose a time in the future.';
+
+  @override
+  String get dosesToday => 'Doses today';
 }

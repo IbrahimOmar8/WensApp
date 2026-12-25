@@ -99,5 +99,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reminderTitle": "Time for your medicine",
+  "doseTaken": "I took it",
+  "doseSnooze": "Remind me in 10 minutes",
+  "doseSkip": "Skip this dose",
+  "snoozeLimit": "You cannot postpone this dose again.",
+  "actionSaved": "Done. It will be sent when you are online.",
+  "actionSent": "Done.",
+  "alreadyAnswered": "This dose was already answered.",
+  "markTaken": "Mark as taken",
+  "alerts": "Alerts",
+  "noAlerts": "No alerts.",
+  "acknowledge": "Acknowledge",
+  "acknowledged": "Acknowledged",
+  "appointments": "Appointments",
+  "noAppointments": "No upcoming appointments.",
+  "addAppointment": "Add appointment",
+  "appointmentTitle": "Title",
+  "appointmentPlace": "Place",
+  "appointmentDateTime": "Date and time",
+  "appointmentInPast": "Choose a time in the future.",
+  "dosesToday": "Doses today"
 }

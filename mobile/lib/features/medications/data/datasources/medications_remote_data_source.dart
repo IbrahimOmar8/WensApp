@@ -95,4 +95,16 @@ class MedicationsRemoteDataSource {
     );
     return r.data!.map((e) => doseFromJson(e as Map<String, dynamic>)).toList();
   }
+
+  Future<Dose> act(int doseId, DoseAction action, {DateTime? actionAt}) async {
+    final r = await _dio.post<Map<String, dynamic>>('/api/doses/$doseId/action', data: {
+      'action': action.name.toUpperCase(),
+      if (actionAt != null) 'actionAt': _localIso(actionAt),
+    });
+    return doseFromJson(r.data!);
+  }
 }
+
+String _localIso(DateTime t) =>
+    '${t.year.toString().padLeft(4, '0')}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}'
+    'T${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}:${t.second.toString().padLeft(2, '0')}';

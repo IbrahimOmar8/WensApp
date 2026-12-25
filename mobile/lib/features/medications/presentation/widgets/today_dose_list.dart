@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../app/router.dart';
+import '../../../reminders/presentation/providers/reminders_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/failure_l10n.dart';
 import '../../../patients/presentation/providers/patients_providers.dart';
@@ -9,13 +14,55 @@ import '../providers/medications_providers.dart';
 
 /// Today's doses in a simple list. The next pending dose is highlighted (US-12).
 /// Text and rows are large because it is shown inside the patient theme.
-class TodayDoseList extends ConsumerWidget {
-  const TodayDoseList({super.key, required this.patientId});
+///
+/// On the patient device ([forPatient] true) it also keeps the local alarms in step with the list,
+/// sends actions that were saved while offline, and opens the reminder screen from a notification.
+/// A caregiver sees the same list and can record a pending or missed dose as taken (US-17).
+class TodayDoseList extends ConsumerStatefulWidget {
+  const TodayDoseList({super.key, required this.patientId, this.forPatient = true});
 
   final int patientId;
+  final bool forPatient;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<TodayDoseList> createState() => _TodayDoseListState();
+}
+
+class _TodayDoseListState extends ConsumerState<TodayDoseList> {
+  StreamSubscription<int>? _taps;
+
+  int get patientId => widget.patientId;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.forPatient) return;
+    final scheduler = ref.read(reminderSchedulerProvider);
+    _taps = scheduler.taps.listen((id) {
+      if (mounted) context.go('${Routes.patientHome}/reminder/$id');
+    });
+    Future(() async {
+      final sent = await ref.read(doseActionServiceProvider).flush();
+      if (sent > 0 && mounted) ref.invalidate(todayDosesProvider(patientId));
+      final launch = await scheduler.launchDoseId();
+      if (launch != null && mounted) context.go('${Routes.patientHome}/reminder/$launch');
+    });
+  }
+
+  @override
+  void dispose() {
+    _taps?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.forPatient) {
+      ref.listen(todayDosesProvider(patientId), (_, next) {
+        final list = next.value;
+        if (list != null) ref.read(reminderSchedulerProvider).sync(list);
+      });
+    }
     final l10n = AppLocalizations.of(context);
     final doses = ref.watch(todayDosesProvider(patientId));
     final textTheme = Theme.of(context).textTheme;
@@ -40,7 +87,10 @@ class TodayDoseList extends ConsumerWidget {
           onRefresh: () async => ref.refresh(todayDosesProvider(patientId).future),
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            children: [for (final d in list) _DoseTile(dose: d, isNext: d.id == next?.id)],
+            children: [
+              for (final d in list)
+                _DoseTile(dose: d, isNext: d.id == next?.id, forPatient: widget.forPatient, patientId: patientId),
+            ],
           ),
         );
       },
@@ -48,14 +98,26 @@ class TodayDoseList extends ConsumerWidget {
   }
 }
 
-class _DoseTile extends StatelessWidget {
-  const _DoseTile({required this.dose, required this.isNext});
+class _DoseTile extends ConsumerWidget {
+  const _DoseTile({required this.dose, required this.isNext, required this.forPatient, required this.patientId});
 
   final Dose dose;
   final bool isNext;
+  final bool forPatient;
+  final int patientId;
+
+  Future<void> _markTaken(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final result = await ref.read(medicationsRepositoryProvider).act(dose.id, DoseAction.taken);
+    result.when(
+      ok: (_) => ref.invalidate(todayDosesProvider(patientId)),
+      err: (f) => messenger.showSnackBar(SnackBar(content: Text(f.message(l10n)))),
+    );
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final time = MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(dose.scheduledAt));
@@ -73,7 +135,12 @@ class _DoseTile extends StatelessWidget {
         leading: Icon(icon, color: color, size: 36, semanticLabel: label),
         title: Text('$time  ${dose.medicationName}', style: Theme.of(context).textTheme.titleLarge),
         subtitle: Text(isNext ? '${dose.dosage} · ${l10n.nextDose}' : dose.dosage),
-        trailing: Text(label),
+        onTap: forPatient && dose.status == DoseStatus.pending
+            ? () => context.go('${Routes.patientHome}/reminder/${dose.id}')
+            : null,
+        trailing: !forPatient && (dose.status == DoseStatus.pending || dose.status == DoseStatus.missed)
+            ? OutlinedButton(onPressed: () => _markTaken(context, ref), child: Text(l10n.markTaken))
+            : Text(label),
       ),
     );
   }

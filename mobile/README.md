@@ -55,3 +55,28 @@ Auth responses are `{ "token", "user": { "id", "fullName", "email", "role" } }`,
 A patient registers a patient account on the device, then links it with the 6-digit code (valid 24 hours, works once).
 A second caregiver can join a patient with a new code through the same `/api/link` call.
 Errors have the form `{ "message" }`; validation errors add `"fields"`.
+
+## Sprint 3: reminders, alerts and appointments
+
+| Screen | Who | Endpoints |
+|---|---|---|
+| Reminder screen (`/patient/reminder/:doseId`): I took it, remind me in 10 minutes, skip | patient | `POST /api/doses/{id}/action` |
+| Today list: tap a pending dose to open the reminder screen | patient | `GET /api/patients/{id}/doses` |
+| Doses today, "Mark as taken" for a pending or missed dose | caregiver | `POST /api/doses/{id}/action` |
+| Alerts inbox with acknowledge | caregiver | `GET /api/patients/{id}/alerts`, `POST /api/alerts/{id}/ack` |
+| Appointments: list, add, delete | caregiver | `/api/patients/{id}/appointments`, `/api/appointments/{id}` |
+
+How reminders work (`lib/features/reminders`):
+
+- `ReminderScheduler` keeps one local alarm for every pending dose of today. `LocalNotificationsScheduler` uses exact alarms, so they ring without internet. The list is synchronised every time Today loads.
+- `DoseActionService` sends the answer to the server. If the phone is offline the answer is saved in `PendingActionsStore` with the time it was given, and sent the next time the patient opens the app. The server accepts that time (it is never later than now).
+- A snooze schedules a new alarm after 10 minutes; the server allows 3 snoozes.
+- Android: the manifest has the notification, exact alarm and boot permissions, and `build.gradle.kts` enables core library desugaring. Debug builds allow plain HTTP to the local backend.
+
+Not covered by the automated tests: the real alarm on a phone (battery saving, reboot, vendor task killers). Check it manually on at least two devices. Push messages (FCM) need a Firebase project and are not connected yet.
+
+## Run against the local backend
+
+1. Start MySQL and the backend (see the root README).
+2. Emulator: `flutter run`. The app uses `http://10.0.2.2:8080` by default.
+3. Real phone on the same Wi-Fi: `flutter run --dart-define=API_BASE_URL=http://<computer-ip>:8080`.

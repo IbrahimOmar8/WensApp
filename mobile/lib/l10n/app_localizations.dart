@@ -610,6 +610,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete {name}?'**
   String deleteMedicineQuestion(String name);
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your medicine'**
+  String get reminderTitle;
+
+  /// No description provided for @doseTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'I took it'**
+  String get doseTaken;
+
+  /// No description provided for @doseSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 10 minutes'**
+  String get doseSnooze;
+
+  /// No description provided for @doseSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this dose'**
+  String get doseSkip;
+
+  /// No description provided for @snoozeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot postpone this dose again.'**
+  String get snoozeLimit;
+
+  /// No description provided for @actionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Done. It will be sent when you are online.'**
+  String get actionSaved;
+
+  /// No description provided for @actionSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get actionSent;
+
+  /// No description provided for @alreadyAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'This dose was already answered.'**
+  String get alreadyAnswered;
+
+  /// No description provided for @markTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as taken'**
+  String get markTaken;
+
+  /// No description provided for @alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alerts;
+
+  /// No description provided for @noAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'No alerts.'**
+  String get noAlerts;
+
+  /// No description provided for @acknowledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledge'**
+  String get acknowledge;
+
+  /// No description provided for @acknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Acknowledged'**
+  String get acknowledged;
+
+  /// No description provided for @appointments.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get appointments;
+
+  /// No description provided for @noAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming appointments.'**
+  String get noAppointments;
+
+  /// No description provided for @addAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add appointment'**
+  String get addAppointment;
+
+  /// No description provided for @appointmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get appointmentTitle;
+
+  /// No description provided for @appointmentPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get appointmentPlace;
+
+  /// No description provided for @appointmentDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time'**
+  String get appointmentDateTime;
+
+  /// No description provided for @appointmentInPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the future.'**
+  String get appointmentInPast;
+
+  /// No description provided for @dosesToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Doses today'**
+  String get dosesToday;
 }
 
 class _AppLocalizationsDelegate

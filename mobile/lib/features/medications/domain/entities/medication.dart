@@ -30,6 +30,9 @@ class Medication {
 
 enum DoseStatus { pending, taken, skipped, missed }
 
+/// What the patient (or a caregiver) can do with a dose (FR-15, FR-16, FR-19).
+enum DoseAction { taken, skipped, snooze }
+
 /// One scheduled dose of a day (FR-13).
 class Dose {
   const Dose({

@@ -8,7 +8,10 @@ import 'package:wens_mobile/features/medications/presentation/providers/medicati
 import 'package:wens_mobile/features/patients/domain/entities/patient.dart';
 import 'package:wens_mobile/features/patients/presentation/providers/patients_providers.dart';
 
+import 'package:wens_mobile/features/reminders/presentation/providers/reminders_providers.dart';
+
 import '../../support/fake_medications.dart';
+import '../../support/fake_reminders.dart';
 import '../../support/fake_patients.dart';
 import '../../support/fakes.dart';
 
@@ -27,6 +30,8 @@ Future<void> _pump(
         authRepositoryProvider.overrideWithValue(auth),
         patientsRepositoryProvider.overrideWithValue(patients),
         medicationsRepositoryProvider.overrideWithValue(meds),
+        reminderSchedulerProvider.overrideWithValue(RecordingScheduler()),
+        pendingActionsStoreProvider.overrideWithValue(MemoryPendingStore()),
       ],
       child: const WensApp(),
     ),

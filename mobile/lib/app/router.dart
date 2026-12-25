@@ -7,7 +7,11 @@ import '../features/auth/presentation/providers/auth_providers.dart';
 import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/register_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
+import '../features/alerts/presentation/screens/alerts_screen.dart';
+import '../features/appointments/presentation/screens/appointments_screen.dart';
 import '../features/caregiver/presentation/screens/caregiver_home_screen.dart';
+import '../features/medications/presentation/screens/caregiver_doses_screen.dart';
+import '../features/reminders/presentation/screens/reminder_screen.dart';
 import '../features/medications/presentation/screens/medications_screen.dart';
 import '../features/patient/presentation/screens/patient_home_screen.dart';
 import '../features/patients/presentation/screens/patient_detail_screen.dart';
@@ -65,11 +69,32 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: 'medications',
                 builder: (_, state) => MedicationsScreen(patientId: int.parse(state.pathParameters['id']!)),
               ),
+              GoRoute(
+                path: 'doses',
+                builder: (_, state) => CaregiverDosesScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
+              GoRoute(
+                path: 'alerts',
+                builder: (_, state) => AlertsScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
+              GoRoute(
+                path: 'appointments',
+                builder: (_, state) => AppointmentsScreen(patientId: int.parse(state.pathParameters['id']!)),
+              ),
             ],
           ),
         ],
       ),
-      GoRoute(path: Routes.patientHome, builder: (_, _) => const PatientHomeScreen()),
+      GoRoute(
+        path: Routes.patientHome,
+        builder: (_, _) => const PatientHomeScreen(),
+        routes: [
+          GoRoute(
+            path: 'reminder/:doseId',
+            builder: (_, state) => ReminderScreen(doseId: int.parse(state.pathParameters['doseId']!)),
+          ),
+        ],
+      ),
     ],
   );
   ref.onDispose(router.dispose);

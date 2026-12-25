@@ -40,14 +40,20 @@ class PatientDetailScreen extends ConsumerWidget {
           children: [
             _InviteCodeCard(patientId: patientId),
             const SizedBox(height: 16),
-            Card(
-              child: ListTile(
-                leading: const Icon(Icons.medication),
-                title: Text(l10n.medicines),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.go('${Routes.caregiverHome}/patients/$patientId/medications'),
+            for (final (icon, label, path) in [
+              (Icons.medication, l10n.medicines, 'medications'),
+              (Icons.today, l10n.dosesToday, 'doses'),
+              (Icons.notifications_active, l10n.alerts, 'alerts'),
+              (Icons.event, l10n.appointments, 'appointments'),
+            ])
+              Card(
+                child: ListTile(
+                  leading: Icon(icon),
+                  title: Text(label),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('${Routes.caregiverHome}/patients/$patientId/$path'),
+                ),
               ),
-            ),
             const SizedBox(height: 16),
             _ProfileForm(profile: p),
             const SizedBox(height: 16),

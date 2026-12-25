@@ -29,4 +29,7 @@ abstract interface class MedicationsRepository {
 
   /// Doses of one day, sorted by time. [date] defaults to today on the server.
   Future<Result<List<Dose>>> doses(int patientId, {DateTime? date});
+
+  /// Records an action. [actionAt] is the phone time, so an action taken offline keeps its real time.
+  Future<Result<Dose>> act(int doseId, DoseAction action, {DateTime? actionAt});
 }

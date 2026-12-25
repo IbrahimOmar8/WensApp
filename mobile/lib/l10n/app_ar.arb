@@ -92,5 +92,26 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reminderTitle": "حان موعد دوائك",
+  "doseTaken": "أخذته",
+  "doseSnooze": "ذكّرني بعد 10 دقائق",
+  "doseSkip": "تخطي هذه الجرعة",
+  "snoozeLimit": "لا يمكن تأجيل هذه الجرعة مرة أخرى.",
+  "actionSaved": "تم. سيتم الإرسال عند عودة الإنترنت.",
+  "actionSent": "تم.",
+  "alreadyAnswered": "تم الرد على هذه الجرعة من قبل.",
+  "markTaken": "تسجيل كمأخوذة",
+  "alerts": "التنبيهات",
+  "noAlerts": "لا توجد تنبيهات.",
+  "acknowledge": "تأكيد الاستلام",
+  "acknowledged": "تم الاستلام",
+  "appointments": "المواعيد",
+  "noAppointments": "لا توجد مواعيد قادمة.",
+  "addAppointment": "إضافة موعد",
+  "appointmentTitle": "العنوان",
+  "appointmentPlace": "المكان",
+  "appointmentDateTime": "التاريخ والوقت",
+  "appointmentInPast": "اختر وقتاً في المستقبل.",
+  "dosesToday": "جرعات اليوم"
 }

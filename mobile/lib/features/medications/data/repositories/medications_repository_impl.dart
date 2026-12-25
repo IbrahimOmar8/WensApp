@@ -48,4 +48,8 @@ class MedicationsRepositoryImpl implements MedicationsRepository {
   @override
   Future<Result<List<Dose>>> doses(int patientId, {DateTime? date}) =>
       _guard(() => remote.doses(patientId, date: date));
+
+  @override
+  Future<Result<Dose>> act(int doseId, DoseAction action, {DateTime? actionAt}) =>
+      _guard(() => remote.act(doseId, action, actionAt: actionAt));
 }

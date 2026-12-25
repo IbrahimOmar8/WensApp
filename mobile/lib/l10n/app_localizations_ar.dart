@@ -273,4 +273,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String deleteMedicineQuestion(String name) {
     return 'حذف $name؟';
   }
+
+  @override
+  String get reminderTitle => 'حان موعد دوائك';
+
+  @override
+  String get doseTaken => 'أخذته';
+
+  @override
+  String get doseSnooze => 'ذكّرني بعد 10 دقائق';
+
+  @override
+  String get doseSkip => 'تخطي هذه الجرعة';
+
+  @override
+  String get snoozeLimit => 'لا يمكن تأجيل هذه الجرعة مرة أخرى.';
+
+  @override
+  String get actionSaved => 'تم. سيتم الإرسال عند عودة الإنترنت.';
+
+  @override
+  String get actionSent => 'تم.';
+
+  @override
+  String get alreadyAnswered => 'تم الرد على هذه الجرعة من قبل.';
+
+  @override
+  String get markTaken => 'تسجيل كمأخوذة';
+
+  @override
+  String get alerts => 'التنبيهات';
+
+  @override
+  String get noAlerts => 'لا توجد تنبيهات.';
+
+  @override
+  String get acknowledge => 'تأكيد الاستلام';
+
+  @override
+  String get acknowledged => 'تم الاستلام';
+
+  @override
+  String get appointments => 'المواعيد';
+
+  @override
+  String get noAppointments => 'لا توجد مواعيد قادمة.';
+
+  @override
+  String get addAppointment => 'إضافة موعد';
+
+  @override
+  String get appointmentTitle => 'العنوان';
+
+  @override
+  String get appointmentPlace => 'المكان';
+
+  @override
+  String get appointmentDateTime => 'التاريخ والوقت';
+
+  @override
+  String get appointmentInPast => 'اختر وقتاً في المستقبل.';
+
+  @override
+  String get dosesToday => 'جرعات اليوم';
 }

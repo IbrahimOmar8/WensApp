@@ -1,3 +1,4 @@
+import 'package:wens_mobile/core/error/failure.dart';
 import 'package:wens_mobile/core/error/result.dart';
 import 'package:wens_mobile/features/medications/domain/entities/medication.dart';
 import 'package:wens_mobile/features/medications/domain/repositories/medications_repository.dart';
@@ -11,6 +12,12 @@ class FakeMedicationsRepository implements MedicationsRepository {
   final List<Medication> medications;
   final List<Dose> todayDoses;
   int _nextId = 500;
+
+  /// Every action received, in order.
+  final List<(int, DoseAction)> actions = [];
+
+  /// When set, [act] fails with it.
+  Failure? actFailure;
 
   @override
   Future<Result<List<Medication>>> list(int patientId) async => Ok(List.of(medications));
@@ -64,4 +71,21 @@ class FakeMedicationsRepository implements MedicationsRepository {
 
   @override
   Future<Result<List<Dose>>> doses(int patientId, {DateTime? date}) async => Ok(List.of(todayDoses));
+
+  @override
+  Future<Result<Dose>> act(int doseId, DoseAction action, {DateTime? actionAt}) async {
+    final f = actFailure;
+    if (f != null) return Err(f);
+    actions.add((doseId, action));
+    final i = todayDoses.indexWhere((d) => d.id == doseId);
+    final old = todayDoses[i];
+    final status = switch (action) {
+      DoseAction.taken => DoseStatus.taken,
+      DoseAction.skipped => DoseStatus.skipped,
+      DoseAction.snooze => old.status,
+    };
+    final updated = Dose(id: old.id, medicationName: old.medicationName, dosage: old.dosage, scheduledAt: old.scheduledAt, status: status);
+    todayDoses[i] = updated;
+    return Ok(updated);
+  }
 }
