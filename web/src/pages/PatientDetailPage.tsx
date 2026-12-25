@@ -1,12 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { alertApi, appointmentApi, doseApi, medicationApi, patientApi } from '../api/endpoints';
+import { alertApi, appointmentApi, doseApi, locationApi, medicationApi, patientApi, reportApi } from '../api/endpoints';
 import type { Day, DoseStatus, ProfileInput } from '../api/types';
 import { useI18n } from '../i18n';
 import { ErrorBox, Field, QueryState, today } from '../components/ui';
 
-type Tab = 'profile' | 'contacts' | 'medicines' | 'today' | 'alerts' | 'appointments';
+type Tab = 'profile' | 'contacts' | 'medicines' | 'today' | 'alerts' | 'appointments' | 'location' | 'report';
 
 export function PatientDetailPage() {
   const { t } = useI18n();
@@ -14,7 +14,7 @@ export function PatientDetailPage() {
   const [tab, setTab] = useState<Tab>('profile');
   const patients = useQuery({ queryKey: ['patients'], queryFn: patientApi.list });
   const patient = patients.data?.find(p => p.id === id);
-  const tabs: [Tab, string][] = [['profile', t.profile], ['contacts', t.contacts], ['medicines', t.medicines], ['today', t.today], ['alerts', t.alerts], ['appointments', t.appointments]];
+  const tabs: [Tab, string][] = [['profile', t.profile], ['contacts', t.contacts], ['medicines', t.medicines], ['today', t.today], ['alerts', t.alerts], ['appointments', t.appointments], ['location', t.location], ['report', t.report]];
 
   return (
     <section>
@@ -32,6 +32,8 @@ export function PatientDetailPage() {
       {tab === 'today' && <TodayTab id={id} />}
       {tab === 'alerts' && <AlertsTab id={id} />}
       {tab === 'appointments' && <AppointmentsTab id={id} />}
+      {tab === 'location' && <LocationTab id={id} />}
+      {tab === 'report' && <ReportTab id={id} />}
     </section>
   );
 }
@@ -238,7 +240,7 @@ function AlertsTab({ id }: { id: number }) {
         {q.data?.map(a => (
           <li key={a.id}>
             <span>
-              <strong>{a.message}</strong>
+              {a.type === 'SOS' && <span className="badge bad">{t.sos}</span>} <strong>{a.message}</strong>
               <div className="muted">{new Date(a.createdAt).toLocaleString()}</div>
             </span>
             {a.status === 'OPEN'
@@ -287,6 +289,73 @@ function AppointmentsTab({ id }: { id: number }) {
         <ErrorBox error={add.error} />
         <button className="btn primary" disabled={add.isPending}>{t.addAppointment}</button>
       </form>
+    </div>
+  );
+}
+
+function LocationTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const q = useQuery({ queryKey: ['location', id], queryFn: () => locationApi.latest(id), refetchInterval: 30_000 });
+  if (q.isLoading) return <QueryState isLoading error={null} refetch={q.refetch} />;
+  if ((q.error as { status?: number } | null)?.status === 404) return <p className="muted">{t.noLocation}</p>;
+  if (q.error || !q.data) return <QueryState isLoading={false} error={q.error} refetch={q.refetch} />;
+  const { latitude: lat, longitude: lng } = q.data;
+  const d = 0.005;
+  const embed = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - d},${lat - d},${lng + d},${lat + d}&layer=mapnik&marker=${lat},${lng}`;
+  return (
+    <div>
+      <p>
+        <strong>{t.lastSeen}:</strong> {new Date(q.data.recordedAt).toLocaleString()}
+        {q.data.batteryLevel !== null && <> · <strong>{t.battery}:</strong> {q.data.batteryLevel}%</>}
+      </p>
+      <iframe title="map" className="map" src={embed} />
+      <p><a href={`https://www.google.com/maps?q=${lat},${lng}`} target="_blank" rel="noreferrer">{t.openMap}</a></p>
+    </div>
+  );
+}
+
+function isoDay(d: Date) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function ReportTab({ id }: { id: number }) {
+  const { t } = useI18n();
+  const end = new Date();
+  const start = new Date(); start.setDate(end.getDate() - 6);
+  const [from, setFrom] = useState(isoDay(start));
+  const [to, setTo] = useState(isoDay(end));
+  const q = useQuery({ queryKey: ['report', id, from, to], queryFn: () => reportApi.adherence(id, from, to) });
+  return (
+    <div>
+      <div className="row no-print">
+        <Field label={t.from}><input type="date" value={from} onChange={e => e.target.value && setFrom(e.target.value)} /></Field>
+        <Field label={t.to}><input type="date" value={to} onChange={e => e.target.value && setTo(e.target.value)} /></Field>
+      </div>
+      <QueryState isLoading={q.isLoading} error={q.error} refetch={q.refetch} />
+      {q.data && (
+        <div className="report">
+          <h3>{q.data.patientName} · {q.data.from} – {q.data.to}</h3>
+          <p className="big-percent" aria-label={t.adherence}>{q.data.percent}%</p>
+          <p className="muted">{t.taken} {q.data.totals.taken} · {t.skipped} {q.data.totals.skipped} · {t.missed} {q.data.totals.missed}</p>
+          <table className="table">
+            <thead><tr><th>{t.medicine}</th><th>{t.taken}</th><th>{t.skipped}</th><th>{t.missed}</th><th>%</th></tr></thead>
+            <tbody>
+              {q.data.medications.map(m => (
+                <tr key={m.medicationId}><td>{m.name} <span className="muted">{m.dosage}</span></td><td>{m.counts.taken}</td><td>{m.counts.skipped}</td><td>{m.counts.missed}</td><td>{m.percent}%</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <table className="table">
+            <thead><tr><th>{t.day}</th><th>{t.taken}</th><th>{t.skipped}</th><th>{t.missed}</th><th>%</th></tr></thead>
+            <tbody>
+              {q.data.days.map(d => (
+                <tr key={d.date}><td>{d.date}</td><td>{d.counts.taken}</td><td>{d.counts.skipped}</td><td>{d.counts.missed}</td><td>{d.percent}%</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <button className="btn no-print" onClick={() => window.print()}>{t.print}</button>
+        </div>
+      )}
     </div>
   );
 }

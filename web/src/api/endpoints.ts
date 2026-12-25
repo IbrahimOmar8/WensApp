@@ -1,7 +1,7 @@
 import { del, get, post, put } from './client';
 import type {
   AuthResponse, Contact, ContactInput, Dose, InviteCode, Medication, MedicationInput, Patient, Profile,
-  ProfileInput, RegisterRequest, Day, Alert, Appointment, AppointmentInput,
+  ProfileInput, RegisterRequest, Day, Alert, Appointment, AppointmentInput, Adherence, LocationPoint,
 } from './types';
 
 export const authApi = {
@@ -46,4 +46,13 @@ export const appointmentApi = {
   list: (patientId: number) => get<Appointment[]>(`/patients/${patientId}/appointments`),
   create: (patientId: number, a: AppointmentInput) => post<Appointment>(`/patients/${patientId}/appointments`, a),
   remove: (id: number) => del<void>(`/appointments/${id}`),
+};
+
+export const locationApi = {
+  latest: (patientId: number) => get<LocationPoint>(`/patients/${patientId}/location/latest`),
+};
+
+export const reportApi = {
+  adherence: (patientId: number, from: string, to: string) =>
+    get<Adherence>(`/patients/${patientId}/reports/adherence?from=${from}&to=${to}`),
 };

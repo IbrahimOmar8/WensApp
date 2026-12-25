@@ -18,6 +18,8 @@ const en = {
   errNotFound: 'Not found.', errForbidden: 'You are not allowed to do this.', errGeneric: 'Something went wrong. Try again.',
   language: 'العربية', confirmDelete: 'Delete this item?',
   alerts: 'Alerts', appointments: 'Appointments', noAlerts: 'No alerts.', acknowledge: 'Acknowledge', acknowledged: 'Acknowledged', open: 'Open',
+  location: 'Location', report: 'Report', noLocation: 'The patient device has not sent a location yet.', lastSeen: 'Last seen', battery: 'Battery',
+  openMap: 'Open in maps', from: 'From', to: 'To', adherence: 'Adherence', taken: 'Taken', skipped: 'Skipped', missed: 'Missed', day: 'Day', print: 'Print / save as PDF', sos: 'SOS',
   markTaken: 'Mark as taken', title: 'Title', place: 'Place', dateTime: 'Date and time', addAppointment: 'Add appointment', noAppointments: 'No upcoming appointments.',
 };
 export type Messages = typeof en;
@@ -39,6 +41,8 @@ const ar: Messages = {
   errNotFound: 'غير موجود.', errForbidden: 'غير مسموح لك بهذا الإجراء.', errGeneric: 'حدث خطأ. حاول مرة أخرى.',
   language: 'English', confirmDelete: 'حذف هذا العنصر؟',
   alerts: 'التنبيهات', appointments: 'المواعيد', noAlerts: 'لا توجد تنبيهات.', acknowledge: 'تأكيد الاستلام', acknowledged: 'تم الاستلام', open: 'مفتوح',
+  location: 'الموقع', report: 'التقرير', noLocation: 'لم يرسل جهاز المريض موقعاً بعد.', lastSeen: 'آخر ظهور', battery: 'البطارية',
+  openMap: 'فتح في الخرائط', from: 'من', to: 'إلى', adherence: 'الالتزام', taken: 'تم أخذها', skipped: 'تم تخطيها', missed: 'فائتة', day: 'اليوم', print: 'طباعة / حفظ PDF', sos: 'طوارئ',
   markTaken: 'تسجيل كمأخوذة', title: 'العنوان', place: 'المكان', dateTime: 'التاريخ والوقت', addAppointment: 'إضافة موعد', noAppointments: 'لا توجد مواعيد قادمة.',
 };
 

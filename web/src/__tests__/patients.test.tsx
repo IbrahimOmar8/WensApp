@@ -94,3 +94,43 @@ test('caregiver can record a missed dose as taken', async () => {
   const post = calls.find(c => c.url === '/api/doses/11/action');
   expect(JSON.parse(post!.body!)).toEqual({ action: 'TAKEN' });
 });
+
+test('location tab shows the last position and a maps link', async () => {
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    'GET /api/patients/5/location/latest': { body: { latitude: 30.0444, longitude: 31.2357, batteryLevel: 64, recordedAt: '2030-01-01T10:00:00' } },
+  });
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Location' }));
+  expect(await screen.findByText(/64%/)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: 'Open in maps' })).toHaveAttribute('href', 'https://www.google.com/maps?q=30.0444,31.2357');
+});
+
+test('location tab explains when there is no location yet', async () => {
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+    'GET /api/patients/5/location/latest': { status: 404, body: { message: 'No location yet' } },
+  });
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Location' }));
+  expect(await screen.findByText('The patient device has not sent a location yet.')).toBeInTheDocument();
+});
+
+test('report tab shows adherence per medicine', async () => {
+  const report = { patientName: 'Mona', from: '2030-01-01', to: '2030-01-07', totals: { taken: 6, skipped: 1, missed: 1 }, percent: 75,
+    medications: [{ medicationId: 9, name: 'Donepezil', dosage: '5 mg', counts: { taken: 6, skipped: 1, missed: 1 }, percent: 75 }],
+    days: [{ date: '2030-01-01', counts: { taken: 1, skipped: 0, missed: 1 }, percent: 50 }] };
+  mockFetch({
+    'GET /api/patients': { body: [{ id: 5, fullName: 'Mona', linked: true }] },
+    'GET /api/patients/5/profile': { body: profile },
+  });
+  const original = globalThis.fetch;
+  globalThis.fetch = vi.fn(async (url: string, init?: RequestInit) =>
+    String(url).startsWith('/api/patients/5/reports/adherence') ? new Response(JSON.stringify(report)) : original(url, init)) as unknown as typeof fetch;
+  renderApp(patientRoute, '/patients/5');
+  await userEvent.click(await screen.findByRole('tab', { name: 'Report' }));
+  expect(await screen.findByText('75%', { selector: 'p' })).toBeInTheDocument();
+  expect(screen.getByText('Donepezil')).toBeInTheDocument();
+});

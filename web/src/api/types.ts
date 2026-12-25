@@ -35,3 +35,11 @@ export type AlertType = 'MISSED_DOSE' | 'SOS';
 export interface Alert { id: number; type: AlertType; status: 'OPEN' | 'ACKNOWLEDGED'; message: string; createdAt: string; acknowledgedBy: number | null }
 export interface Appointment { id: number; title: string; dateTime: string; place: string | null; notes: string | null }
 export interface AppointmentInput { title: string; dateTime: string; place?: string; notes?: string }
+
+export interface LocationPoint { latitude: number; longitude: number; batteryLevel: number | null; recordedAt: string }
+export interface Counts { taken: number; skipped: number; missed: number }
+export interface Adherence {
+  patientName: string; from: string; to: string; totals: Counts; percent: number;
+  medications: { medicationId: number; name: string; dosage: string; counts: Counts; percent: number }[];
+  days: { date: string; counts: Counts; percent: number }[];
+}

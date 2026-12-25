@@ -39,3 +39,12 @@ a { color:var(--blue); }
 .back { display:inline-block; margin-bottom:.6rem; text-decoration:none; }
 .lang-float { position:fixed; bottom:1rem; inset-inline-end:1rem; }
 [dir='rtl'] .chip { padding:.2rem .7rem .2rem .3rem; }
+
+.map { width:100%; height:360px; border:1px solid var(--line); border-radius:8px; }
+.big-percent { font-size:2.6rem; font-weight:bold; color:var(--navy); margin:.2rem 0; }
+.table th { text-align:start; padding:.5rem .8rem; background:#eaf1f9; }
+@media print {
+  .topbar, .tabs, .back, .no-print, .lang-float, .invite { display:none !important; }
+  body { background:#fff; }
+  .page { max-width:none; margin:0; }
+}
