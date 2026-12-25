@@ -4,12 +4,12 @@ import java.util.Collection;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Service;
 
 /** Used until FCM is configured: it only writes the message to the log. */
 @Service
-@ConditionalOnMissingBean(value = PushService.class, ignored = LoggingPushService.class)
+@ConditionalOnExpression("'${wens.fcm.credentials-file:}'.isEmpty()")
 public class LoggingPushService implements PushService {
 
     private static final Logger log = LoggerFactory.getLogger(LoggingPushService.class);

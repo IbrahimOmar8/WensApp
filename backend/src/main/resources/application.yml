@@ -20,6 +20,10 @@ wens:
   jwt:
     secret: ${JWT_SECRET:change-me-in-local-env-only-change-me-in-local-env}
     expiration-minutes: 120
+  # Push messages. Without a service account file they are only written to the log.
+  # Set WENS_FCM_CREDENTIALS to the path of the Firebase service account JSON.
+  fcm:
+    credentials-file: ${WENS_FCM_CREDENTIALS:}
   # Origins allowed to call the API from a browser (comma separated).
   cors:
     allowed-origins: ${WENS_CORS_ORIGINS:http://localhost:5173}
