@@ -13,7 +13,7 @@ spring:
     enabled: true
 
 server:
-  port: 8080
+  port: ${PORT:8080}
 
 # Used from Sprint 1 (JWT). Override with an environment variable outside local development.
 wens:

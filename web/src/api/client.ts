@@ -1,5 +1,8 @@
 import type { ApiErrorBody } from './types';
 
+/** Empty in development (Vite proxies /api). Set VITE_API_URL when the site and the API are on different hosts. */
+const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '';
+
 const TOKEN_KEY = 'wens.token';
 
 export const tokenStore = {
@@ -25,7 +28,7 @@ export async function request<T>(method: string, path: string, body?: unknown): 
 
   let res: Response;
   try {
-    res = await fetch(`/api${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+    res = await fetch(`${API_BASE}/api${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, 'network');
   }
